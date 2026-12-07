@@ -532,22 +532,23 @@ let cart={};try{cart=JSON.parse(localStorage.getItem("meraki-cart")||"{}")||{}}c
 const save=()=>{try{localStorage.setItem("meraki-cart",JSON.stringify(cart))}catch(e){}};
 const toast=t=>{const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove("show"),1800)};
 
-// Horario: martes a domingo, 7:00 a.m. a 6:00 p.m. (hora de Colombia). Lunes cerrado.
-const HORA_ABRE=7,HORA_CIERRA=18,DIAS=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
-const abreDia=d=>d!==1;
+// Horario (hora de Colombia): martes a viernes 7:00 a.m. a 8:00 p.m.; sábado y domingo 10:00 a.m. a 6:00 p.m.; lunes cerrado.
+const HOR={0:[10,18],1:null,2:[7,20],3:[7,20],4:[7,20],5:[7,20],6:[10,18]},DIAS=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const hh=h=>`${h%12||12}:00 ${h<12?"a.m.":"p.m."}`;
+const abreDia=d=>!!HOR[d];
 const ahoraCO=()=>{const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Bogota",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")),h:Number(g("hour"))%24,m:Number(g("minute"))}};
-const abierto=()=>{const n=ahoraCO();return abreDia(n.d)&&n.h>=HORA_ABRE&&n.h<HORA_CIERRA};
-const proxima=()=>{const n=ahoraCO();if(abreDia(n.d)&&n.h<HORA_ABRE)return"hoy a las 7:00 a.m.";for(let i=1;i<=7;i++){const d=(n.d+i)%7;if(abreDia(d))return(i===1?"mañana":"el "+DIAS[d].toLowerCase())+" a las 7:00 a.m."}return""};
+const abierto=()=>{const n=ahoraCO(),r=HOR[n.d];return !!r&&n.h>=r[0]&&n.h<r[1]};
+const proxima=()=>{const n=ahoraCO(),r=HOR[n.d];if(r&&n.h<r[0])return"hoy a las "+hh(r[0]);for(let i=1;i<=7;i++){const d=(n.d+i)%7;if(HOR[d])return(i===1?"mañana":"el "+DIAS[d].toLowerCase())+" a las "+hh(HOR[d][0])}return""};
 function pintarHorario(){
   const n=ahoraCO(),orden=[2,3,4,5,6,0,1];
-  $("#hBody").innerHTML=orden.map(d=>`<tr class="${d===n.d?"today":""} ${abreDia(d)?"":"off"}"><td>${DIAS[d]}${d===n.d?" (hoy)":""}</td><td>${abreDia(d)?"7:00 a.m. – 6:00 p.m.":"Cerrado"}</td></tr>`).join("");
-  const ab=abierto(),st=$("#hStatus");st.textContent=ab?"Abierto ahora: recibimos pedidos hasta las 6:00 p.m.":`Cerrado ahora. Abrimos ${proxima()}`;st.style.setProperty("--dot",ab?"#1F8F4E":"#C4122F");
-  const cn=$("#closedNote");cn.hidden=ab;cn.textContent=ab?"":`Estamos cerrados. Atendemos de martes a domingo, de 7:00 a.m. a 6:00 p.m. Puedes dejar tu carrito listo y enviarlo cuando abramos (${proxima()}).`;
+  $("#hBody").innerHTML=orden.map(d=>`<tr class="${d===n.d?"today":""} ${abreDia(d)?"":"off"}"><td>${DIAS[d]}${d===n.d?" (hoy)":""}</td><td>${abreDia(d)?hh(HOR[d][0])+" – "+hh(HOR[d][1]):"Cerrado"}</td></tr>`).join("");
+  const ab=abierto(),st=$("#hStatus");st.textContent=ab?"Abierto ahora: recibimos pedidos hasta las "+hh(HOR[n.d][1]):`Cerrado ahora. Abrimos ${proxima()}`;st.style.setProperty("--dot",ab?"#1F8F4E":"#C4122F");
+  const cn=$("#closedNote");cn.hidden=ab;cn.textContent=ab?"":`Estamos cerrados. Martes a viernes: 7:00 a.m. a 8:00 p.m. Sábado y domingo: 10:00 a.m. a 6:00 p.m. Lunes cerrado. Puedes dejar tu carrito listo y enviarlo cuando abramos (${proxima()}).`;
   $("#sendWa").setAttribute("aria-disabled",ab?"false":"true");
   if(!ab)$("#toStep2").disabled=true;
 }
 // Franja de avisos
-{const M=["Personaliza tu parfait y pide en línea","Paga fácil por Nequi: 311 428 5373","Horario: martes a domingo, 7:00 a.m. a 6:00 p.m. Lunes cerrado","Domicilios desde Sahagún hasta Montería y Sincelejo","Fuera de Sahagún: pedido mínimo de 5 productos","Envíos fuera de Sahagún: el valor lo asume el cliente y está sujeto a cambio","Yogur griego artesanal · Nutrición que inspira"];
+{const M=["Personaliza tu parfait y pide en línea","Paga fácil por Nequi: 311 428 5373","Martes a viernes: 7:00 a.m. a 8:00 p.m.","Sábado y domingo: 10:00 a.m. a 6:00 p.m. Lunes cerrado","Domicilios desde Sahagún hasta Montería y Sincelejo","Fuera de Sahagún: pedido mínimo de 5 productos","Envíos fuera de Sahagún: el valor lo asume el cliente y está sujeto a cambio","Yogur griego artesanal · Nutrición que inspira"];
 const row=M.map(m=>`<span>${m}</span>`).join("");$("#promoTrack").innerHTML=row+`<span aria-hidden="true" style="display:contents">${row}</span>`;}
 // Constructor (tarjeta de personalización)
 const radio=(name,o,i,sw)=>`<div class="opt"><input type="radio" name="${name}" id="${name}-${o.v}" value="${o.v}" ${i===0?"checked":""}><label for="${name}-${o.v}">${sw?`<i style="background:${o.c}"></i><span>${o.t}<small>${o.s}</small></span>`:`${o.t}<small>${o.s}</small>`}</label></div>`;
