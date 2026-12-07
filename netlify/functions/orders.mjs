@@ -48,11 +48,15 @@ export default async (req) => {
     if (!items.length) return json({ error: "El pedido no tiene productos" }, 400);
     const name = txt(b.name, 60), phone = txt(b.phone, 20);
     if (!name || !phone) return json({ error: "Faltan datos del cliente" }, 400);
+    const delivery = b.delivery === "Recoger" ? "Recoger" : "Domicilio";
+    const town = txt(b.town, 90);
+    const fuera = delivery === "Domicilio" && town !== "Sahagún";
+    const unidades = items.reduce((s, i) => s + i.qty, 0);
+    if (fuera && unidades < 5) return json({ error: "Fuera de Sahagún el pedido mínimo es de 5 productos" }, 400);
     const order = {
       code, items, total: items.reduce((s, i) => s + i.subtotal, 0),
       name, phone, payer: txt(b.payer, 20), holder: txt(b.holder, 60),
-      delivery: b.delivery === "Recoger" ? "Recoger" : "Domicilio",
-      town: txt(b.town, 90), address: txt(b.address, 120), note: txt(b.note, 300),
+      delivery, town, envioCliente: fuera, address: txt(b.address, 120), note: txt(b.note, 300),
       status: "pendiente", at: Date.now(), updated: Date.now(),
     };
     const { modified } = await store.setJSON(code, order, { onlyIfNew: true });
