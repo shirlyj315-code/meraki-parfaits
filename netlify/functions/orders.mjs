@@ -31,10 +31,18 @@ function esAdmin(req) {
   return diff === 0;
 }
 
+// Horario: martes a domingo, 7:00 a.m. a 6:00 p.m., hora de Colombia. Lunes cerrado.
+function abierto() {
+  const p = new Intl.DateTimeFormat("en-US", { timeZone: "America/Bogota", weekday: "short", hour: "numeric", hour12: false }).formatToParts(new Date());
+  const dia = p.find((x) => x.type === "weekday").value, hora = Number(p.find((x) => x.type === "hour").value) % 24;
+  return dia !== "Mon" && hora >= 7 && hora < 18;
+}
+
 export default async (req) => {
   const store = getStore({ name: "pedidos", consistency: "strong" });
 
   if (req.method === "POST") {
+    if (!abierto()) return json({ error: "Estamos cerrados. Atendemos de martes a domingo, de 7:00 a.m. a 6:00 p.m." }, 403);
     let b;
     try { b = await req.json(); } catch { return json({ error: "Pedido inválido" }, 400); }
     const code = txt(b.code, 12).toUpperCase();
