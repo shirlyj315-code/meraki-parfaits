@@ -313,6 +313,15 @@ legend{font-weight:700;font-size:16px;margin-bottom:8px}
 .pay div{border:2px solid var(--line);border-radius:20px;padding:16px}
 .pay b{display:block;font-size:18px;margin-bottom:4px}.pay span{color:var(--mute);font-size:15px}
 .pay-head{margin-top:48px;font-size:28px;margin-bottom:14px}
+.hours{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.htable{width:100%;border-collapse:collapse;font-size:16px}
+.htable td{padding:10px 12px;border-bottom:1px solid var(--line)}
+.htable td:last-child{text-align:right;white-space:nowrap;font-weight:600}
+.htable tr.today td{background:light-dark(#FFF0F0,#3A1420);font-weight:700}
+.htable tr.off td:last-child{color:var(--mute);font-weight:500}
+.hstat{margin:0;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:18px;padding:10px 16px;border-radius:16px;background:var(--soft)}
+.hstat::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--dot,#1F8F4E)}
+@media(max-width:760px){.hours{grid-template-columns:1fr}}
 .zone{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
 .zmap{width:100%;height:auto;display:block}
 .ztxt p{margin:0 0 10px}.ztxt ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
@@ -334,6 +343,13 @@ legend{font-weight:700;font-size:16px;margin-bottom:8px}
       <li><h3>Completa tus datos</h3><p>En el carrito pones tu nombre, si lo quieres a domicilio (con tu municipio) o lo recoges, y desde qué Nequi pagas.</p></li>
       <li><h3>Envía por WhatsApp</h3><p>El pedido se escribe solo, con productos, total y forma de pago. Te respondemos para confirmar.</p></li>
     </ol>
+    <h3 class="pay-head">Horario de atención</h3>
+    <div class="hours">
+      <table class="htable" aria-describedby="hStatus">
+        <tbody id="hBody"></tbody>
+      </table>
+      <div class="hside"><p class="hstat" id="hStatus" role="status"></p><p class="hint" style="margin:8px 0 0">Fuera de este horario no se reciben pedidos en la página. Puedes armar tu carrito y enviarlo cuando abramos.</p></div>
+    </div>
     <h3 class="pay-head">Zona de entrega</h3>
     <div class="zone">
       <svg class="zmap" viewBox="0 0 520 320" role="img" aria-labelledby="zt">
@@ -433,6 +449,8 @@ legend{font-weight:700;font-size:16px;margin-bottom:8px}
 .choice input:checked+label{border-color:var(--red);background:light-dark(#FFF0F0,#3A1420)}
 .choice input:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
 .payinfo{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;margin:0}
+.closednote{background:#2A1A12;color:#fff;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:500;margin:0}
+.btn[disabled],.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
 .shipnote{background:#FFF0C9;color:#4A1F2A;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:500;margin:0}
 .err{color:var(--red);font-weight:600;font-size:14px;margin:0}
 .wa{background:#1F8F4E;color:#fff}.wa:hover{background:#17733e}
@@ -479,6 +497,7 @@ legend{font-weight:700;font-size:16px;margin-bottom:8px}
       </div>
     </form>
     <div class="df">
+      <p class="closednote" id="closedNote" hidden></p>
       <div class="total"><span id="totalLbl">Total</span><span id="total">$0</span></div>
       <p class="hint" id="shipHint" hidden style="margin:-6px 0 0">+ envío a cargo del cliente, por confirmar</p>
       <button class="btn b-red" type="button" id="toStep2">Continuar con datos y pago</button>
@@ -513,8 +532,22 @@ let cart={};try{cart=JSON.parse(localStorage.getItem("meraki-cart")||"{}")||{}}c
 const save=()=>{try{localStorage.setItem("meraki-cart",JSON.stringify(cart))}catch(e){}};
 const toast=t=>{const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove("show"),1800)};
 
+// Horario: martes a domingo, 7:00 a.m. a 6:00 p.m. (hora de Colombia). Lunes cerrado.
+const HORA_ABRE=7,HORA_CIERRA=18,DIAS=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const abreDia=d=>d!==1;
+const ahoraCO=()=>{const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Bogota",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")),h:Number(g("hour"))%24,m:Number(g("minute"))}};
+const abierto=()=>{const n=ahoraCO();return abreDia(n.d)&&n.h>=HORA_ABRE&&n.h<HORA_CIERRA};
+const proxima=()=>{const n=ahoraCO();if(abreDia(n.d)&&n.h<HORA_ABRE)return"hoy a las 7:00 a.m.";for(let i=1;i<=7;i++){const d=(n.d+i)%7;if(abreDia(d))return(i===1?"mañana":"el "+DIAS[d].toLowerCase())+" a las 7:00 a.m."}return""};
+function pintarHorario(){
+  const n=ahoraCO(),orden=[2,3,4,5,6,0,1];
+  $("#hBody").innerHTML=orden.map(d=>`<tr class="${d===n.d?"today":""} ${abreDia(d)?"":"off"}"><td>${DIAS[d]}${d===n.d?" (hoy)":""}</td><td>${abreDia(d)?"7:00 a.m. – 6:00 p.m.":"Cerrado"}</td></tr>`).join("");
+  const ab=abierto(),st=$("#hStatus");st.textContent=ab?"Abierto ahora: recibimos pedidos hasta las 6:00 p.m.":`Cerrado ahora. Abrimos ${proxima()}`;st.style.setProperty("--dot",ab?"#1F8F4E":"#C4122F");
+  const cn=$("#closedNote");cn.hidden=ab;cn.textContent=ab?"":`Estamos cerrados. Atendemos de martes a domingo, de 7:00 a.m. a 6:00 p.m. Puedes dejar tu carrito listo y enviarlo cuando abramos (${proxima()}).`;
+  $("#sendWa").setAttribute("aria-disabled",ab?"false":"true");
+  if(!ab)$("#toStep2").disabled=true;
+}
 // Franja de avisos
-{const M=["Personaliza tu parfait y pide en línea","Paga fácil por Nequi: 311 428 5373","Domicilios desde Sahagún hasta Montería y Sincelejo","Fuera de Sahagún: pedido mínimo de 5 productos","Envíos fuera de Sahagún: el valor lo asume el cliente y está sujeto a cambio","Yogur griego artesanal · Nutrición que inspira"];
+{const M=["Personaliza tu parfait y pide en línea","Paga fácil por Nequi: 311 428 5373","Horario: martes a domingo, 7:00 a.m. a 6:00 p.m. Lunes cerrado","Domicilios desde Sahagún hasta Montería y Sincelejo","Fuera de Sahagún: pedido mínimo de 5 productos","Envíos fuera de Sahagún: el valor lo asume el cliente y está sujeto a cambio","Yogur griego artesanal · Nutrición que inspira"];
 const row=M.map(m=>`<span>${m}</span>`).join("");$("#promoTrack").innerHTML=row+`<span aria-hidden="true" style="display:contents">${row}</span>`;}
 // Constructor (tarjeta de personalización)
 const radio=(name,o,i,sw)=>`<div class="opt"><input type="radio" name="${name}" id="${name}-${o.v}" value="${o.v}" ${i===0?"checked":""}><label for="${name}-${o.v}">${sw?`<i style="background:${o.c}"></i><span>${o.t}<small>${o.s}</small></span>`:`${o.t}<small>${o.s}</small>`}</label></div>`;
@@ -570,6 +603,7 @@ function setStep(n){
   $("#cartTitle").textContent=n===1?"Tu pedido":"Datos y pago";
   $("#toStep2").hidden=n!==1;$("#toStep2").disabled=!has;$("#toStep2").style.opacity=has?1:.5;
   $("#sendWa").hidden=n!==2;$("#copyMsg").hidden=n!==2;$("#coErr").textContent="";
+  if(!abierto()){$("#toStep2").disabled=true;$("#toStep2").style.opacity=.45}
 }
 function renderCart(){
   const list=ids(),n=list.reduce((s,id)=>s+cart[id],0);
@@ -597,7 +631,7 @@ $("#step2").addEventListener("submit",e=>e.preventDefault());
 $("#toStep2").addEventListener("click",()=>{if(!ids().length)return;setStep(2);$("#cName").focus()});
 $("#backStep").addEventListener("click",()=>setStep(1));
 const orderPayload=()=>({code:orderCode,items:ids().map(id=>({id,qty:cart[id]})),name:$("#cName").value.trim(),phone:$("#cPhone").value.trim(),payer:$("#cPayer").value.trim(),holder:$("#cHolder").value.trim(),delivery:delNow(),town:delNow()==="Domicilio"?townNow():"Sahagún",address:delNow()==="Domicilio"?$("#cAddr").value.trim():"",note:$("#note").value.trim()});
-$("#sendWa").addEventListener("click",e=>{const m=checkCo();if(m.length){e.preventDefault();$("#coErr").textContent=`Falta ${m.join(", ")}.`;$("#coErr").scrollIntoView({block:"center",behavior:"smooth"});toast(fuera()&&unidades()<MIN_FUERA?`Fuera de Sahagún el mínimo es de ${MIN_FUERA} productos`:"Faltan datos del pedido");return}
+$("#sendWa").addEventListener("click",e=>{if(!abierto()){e.preventDefault();pintarHorario();toast("Estamos cerrados. Abrimos "+proxima());return}const m=checkCo();if(m.length){e.preventDefault();$("#coErr").textContent=`Falta ${m.join(", ")}.`;$("#coErr").scrollIntoView({block:"center",behavior:"smooth"});toast(fuera()&&unidades()<MIN_FUERA?`Fuera de Sahagún el mínimo es de ${MIN_FUERA} productos`:"Faltan datos del pedido");return}
   try{fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(orderPayload()),keepalive:true}).catch(()=>{})}catch(err){}toast("Abriendo WhatsApp con tu pedido");setTimeout(()=>{orderCode=newCode();renderCart()},1500)});
 const root=$("#cartRoot"),drawer=$("#drawer");
 const openCart=()=>{root.classList.add("open");drawer.setAttribute("aria-hidden","false");$("#closeCart").focus()};
@@ -605,7 +639,7 @@ const closeCart=()=>{root.classList.remove("open");drawer.setAttribute("aria-hid
 $("#openCart").addEventListener("click",openCart);$("#closeCart").addEventListener("click",closeCart);$("#scrim").addEventListener("click",closeCart);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&root.classList.contains("open"))closeCart()});
 $("#copyMsg").addEventListener("click",async()=>{const m=checkCo();if(m.length){$("#coErr").textContent=`Falta ${m.join(", ")}.`;return}try{await navigator.clipboard.writeText(message());toast("Pedido copiado")}catch(e){toast("No se pudo copiar")}});
-showPay();drawCup();renderCart();
+showPay();drawCup();renderCart();pintarHorario();setInterval(pintarHorario,60000);
 
 // Reseñas
 let stars=0,myId=null,reviews=[];
