@@ -59,6 +59,16 @@ h2{font-size:clamp(32px,4.4vw,48px)}
 .cartbtn b{background:var(--gold);color:#2A1A12;border-radius:999px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px;padding:0 6px}
 @media(max-width:700px){.nav{display:none}}
 </style>
+<style>
+.promo{background:linear-gradient(90deg,#FBE3E6,#FFF0C9,#E3F4EB,#EEE8F8);color:#4A1F2A;font-size:14px;font-weight:600;overflow:hidden;white-space:nowrap;position:relative;z-index:21}
+.promo-track{display:inline-flex;gap:48px;padding:9px 0;animation:promo 38s linear infinite}
+.promo-track span{display:inline-flex;align-items:center;gap:10px}
+.promo-track span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+.promo:hover .promo-track{animation-play-state:paused}
+@keyframes promo{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.promo{white-space:normal}.promo-track{animation:none;display:flex;flex-wrap:wrap;gap:6px 20px;padding:9px 16px}.promo-track [aria-hidden]{display:none}}
+</style>
+<div class="promo" role="region" aria-label="Avisos"><div class="promo-track" id="promoTrack"></div></div>
 <header class="top"><div class="wrap">
   <a class="brand" href="#inicio"><img src="img/logo-sello.webp" width="52" height="52" alt=""><span>Meraki<small>PARFAITS</small></span></a>
   <nav class="nav" aria-label="Secciones"><a href="#arma">Personaliza</a><a href="#catalogo">Catálogo</a><a href="#nosotros">Nosotros</a><a href="#resenas">Reseñas</a><a href="#pedir">Pedidos y pagos</a></nav>
@@ -306,6 +316,7 @@ legend{font-weight:700;font-size:16px;margin-bottom:8px}
 .zone{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
 .zmap{width:100%;height:auto;display:block}
 .ztxt p{margin:0 0 10px}.ztxt ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.ship{background:#FFF0C9;color:#4A1F2A;border-radius:18px;padding:14px 16px;margin:0 0 12px}.ship ul{margin:6px 0 0;padding-left:18px;display:block}.ship li{display:list-item!important;margin:2px 0}
 .ztxt li{display:flex;gap:10px;align-items:flex-start}.ztxt li i{width:16px;height:16px;border-radius:50%;flex:none;margin-top:5px}
 @media(max-width:760px){.zone{grid-template-columns:1fr}}
 .nq{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border:2px solid var(--line);border-radius:24px;padding:18px 20px;background:var(--card)}
@@ -346,6 +357,7 @@ legend{font-weight:700;font-size:16px;margin-bottom:8px}
           <li><i style="background:#C4122F"></i><span><b>Margen izquierda:</b> desde Sahagún hasta <b>Montería</b>.</span></li>
           <li><i style="background:#D9A441"></i><span><b>Margen derecha:</b> desde Sahagún hasta <b>Sincelejo</b>.</span></li>
         </ul>
+        <div class="ship"><b>Pedidos fuera de Sahagún</b><ul><li>El pedido mínimo es de <b>5 productos</b>.</li><li>El envío lo paga el cliente. Su valor depende del lugar y está sujeto a cambio: te lo confirmamos por WhatsApp antes de despachar.</li></ul></div>
         <p class="hint">Si estás en un municipio sobre estas rutas, elígelo en el carrito. Si estás fuera de la zona, escríbenos antes de pagar.</p>
       </div>
     </div>
@@ -421,6 +433,7 @@ legend{font-weight:700;font-size:16px;margin-bottom:8px}
 .choice input:checked+label{border-color:var(--red);background:light-dark(#FFF0F0,#3A1420)}
 .choice input:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
 .payinfo{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;margin:0}
+.shipnote{background:#FFF0C9;color:#4A1F2A;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:500;margin:0}
 .err{color:var(--red);font-weight:600;font-size:14px;margin:0}
 .wa{background:#1F8F4E;color:#fff}.wa:hover{background:#17733e}
 .copy{background:var(--soft);color:var(--ink)}
@@ -451,6 +464,7 @@ legend{font-weight:700;font-size:16px;margin-bottom:8px}
             <option value="fuera">Fuera de esta zona</option>
           </select></label>
           <label class="field" id="townOtherWrap" hidden>¿Cuál municipio o vereda?<input id="cTownOther" maxlength="60"></label>
+          <p class="shipnote" id="shipNote" hidden>Fuera de Sahagún: pedido mínimo de 5 productos. El envío lo pagas tú; su valor está sujeto a cambio y te lo confirmamos por WhatsApp antes de despachar.</p>
           <p class="err" id="townWarn" hidden>Ese lugar está fuera de nuestra zona de domicilio. Escríbenos por WhatsApp antes de pagar para ver si podemos llevarlo, o elige Recoger.</p>
           <label class="field">Dirección y barrio<input id="cAddr" autocomplete="street-address" maxlength="120"></label>
         </div>
@@ -465,7 +479,8 @@ legend{font-weight:700;font-size:16px;margin-bottom:8px}
       </div>
     </form>
     <div class="df">
-      <div class="total"><span>Total</span><span id="total">$0</span></div>
+      <div class="total"><span id="totalLbl">Total</span><span id="total">$0</span></div>
+      <p class="hint" id="shipHint" hidden style="margin:-6px 0 0">+ envío a cargo del cliente, por confirmar</p>
       <button class="btn b-red" type="button" id="toStep2">Continuar con datos y pago</button>
       <a class="btn wa" id="sendWa" href="#" target="_blank" rel="noopener" hidden>Enviar pedido por WhatsApp</a>
       <button class="btn copy" type="button" id="copyMsg" hidden>Copiar pedido</button>
@@ -498,6 +513,9 @@ let cart={};try{cart=JSON.parse(localStorage.getItem("meraki-cart")||"{}")||{}}c
 const save=()=>{try{localStorage.setItem("meraki-cart",JSON.stringify(cart))}catch(e){}};
 const toast=t=>{const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove("show"),1800)};
 
+// Franja de avisos
+{const M=["Personaliza tu parfait y pide en línea","Paga fácil por Nequi: 311 428 5373","Domicilios desde Sahagún hasta Montería y Sincelejo","Fuera de Sahagún: pedido mínimo de 5 productos","Envíos fuera de Sahagún: el valor lo asume el cliente y está sujeto a cambio","Yogur griego artesanal · Nutrición que inspira"];
+const row=M.map(m=>`<span>${m}</span>`).join("");$("#promoTrack").innerHTML=row+`<span aria-hidden="true" style="display:contents">${row}</span>`;}
 // Constructor (tarjeta de personalización)
 const radio=(name,o,i,sw)=>`<div class="opt"><input type="radio" name="${name}" id="${name}-${o.v}" value="${o.v}" ${i===0?"checked":""}><label for="${name}-${o.v}">${sw?`<i style="background:${o.c}"></i><span>${o.t}<small>${o.s}</small></span>`:`${o.t}<small>${o.s}</small>`}</label></div>`;
 $("#sizeOpts").innerHTML=SIZES.map((o,i)=>radio("size",o,i)).join("");
@@ -541,7 +559,7 @@ const delNow=()=>document.querySelector('input[name=del]:checked').value;
 const message=()=>{
   const lines=ids().map(id=>{const p=P.find(x=>x.id===id);return `• ${cart[id]} × ${p.name} — ${fmt(p.price*cart[id])}`});
   const v=k=>$(k).value.trim();
-  const out=[`Hola Meraki, quiero hacer este pedido (${orderCode}):`,...lines,`Total: ${fmt(totalNow())}`,``,`Nombre: ${v("#cName")}`,`Celular: ${v("#cPhone")}`,`Paga desde Nequi: ${v("#cPayer")||v("#cPhone")}${v("#cHolder")?" (titular: "+v("#cHolder")+")":""}`,`Entrega: ${delNow()}${delNow()==="Domicilio"?" — "+townNow()+", "+v("#cAddr"):" en Sahagún"}`,`Pago: Nequi 311 428 5373 · referencia ${orderCode}`];
+  const out=[`Hola Meraki, quiero hacer este pedido (${orderCode}):`,...lines,`Total: ${fmt(totalNow())}`,``,`Nombre: ${v("#cName")}`,`Celular: ${v("#cPhone")}`,`Paga desde Nequi: ${v("#cPayer")||v("#cPhone")}${v("#cHolder")?" (titular: "+v("#cHolder")+")":""}`,`Entrega: ${delNow()}${delNow()==="Domicilio"?" — "+townNow()+", "+v("#cAddr"):" en Sahagún"}`,...(fuera()?[`Envío: a cargo del cliente, valor por confirmar`]:[]),`Pago: Nequi 311 428 5373 · referencia ${orderCode}`];
   if(v("#note"))out.push(`Comentario: ${v("#note")}`);
   return out.join("\n");
 };
@@ -566,7 +584,12 @@ $("#cPayer").addEventListener("input",e=>{e.target.dataset.touched=e.target.valu
 $("#copyCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(orderCode);toast("Código "+orderCode+" copiado")}catch(e){toast("Tu código es "+orderCode)}});
 const townNow=()=>{const v=$("#cTown").value,o=$("#cTownOther").value.trim();if(v==="ruta-izq")return (o||"Municipio")+" (ruta Sahagún – Montería)";if(v==="ruta-der")return (o||"Municipio")+" (ruta Sahagún – Sincelejo)";if(v==="fuera")return (o||"Otro municipio")+" (fuera de zona)";return v};
 $("#cTown").addEventListener("change",()=>{const v=$("#cTown").value;$("#townOtherWrap").hidden=!["ruta-izq","ruta-der","fuera"].includes(v);$("#townWarn").hidden=v!=="fuera"});
-const checkCo=()=>{const miss=[];if(!$("#cName").value.trim())miss.push("tu nombre");if(!$("#cPhone").value.trim())miss.push("tu celular");if(!$("#cPayer").value.trim())miss.push("el Nequi desde el que pagas");if(delNow()==="Domicilio"&&!$("#cTown").value)miss.push("el municipio");if(delNow()==="Domicilio"&&["ruta-izq","ruta-der","fuera"].includes($("#cTown").value)&&!$("#cTownOther").value.trim())miss.push("el nombre del municipio");if(delNow()==="Domicilio"&&!$("#cAddr").value.trim())miss.push("la dirección");return miss};
+const MIN_FUERA=5;
+const fuera=()=>delNow()==="Domicilio"&&$("#cTown").value&&$("#cTown").value!=="Sahagún";
+const unidades=()=>ids().reduce((s,id)=>s+cart[id],0);
+const shipUI=()=>{const f=fuera();$("#shipNote").hidden=!f;$("#shipHint").hidden=!f;$("#totalLbl").textContent=f?"Total productos":"Total"};
+document.addEventListener("change",e=>{if(e.target.closest("#step2"))shipUI()});
+const checkCo=()=>{const miss=[];if(fuera()&&unidades()<MIN_FUERA)miss.push(`completar mínimo ${MIN_FUERA} productos para envíos fuera de Sahagún (llevas ${unidades()})`);if(!$("#cName").value.trim())miss.push("tu nombre");if(!$("#cPhone").value.trim())miss.push("tu celular");if(!$("#cPayer").value.trim())miss.push("el Nequi desde el que pagas");if(delNow()==="Domicilio"&&!$("#cTown").value)miss.push("el municipio");if(delNow()==="Domicilio"&&["ruta-izq","ruta-der","fuera"].includes($("#cTown").value)&&!$("#cTownOther").value.trim())miss.push("el nombre del municipio");if(delNow()==="Domicilio"&&!$("#cAddr").value.trim())miss.push("la dirección");return miss};
 $("#items").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(!b)return;cart[b.dataset.id]=Math.max(0,(cart[b.dataset.id]||0)+Number(b.dataset.d));if(!cart[b.dataset.id])delete cart[b.dataset.id];save();renderCart()});
 $("#step2").addEventListener("input",renderCart);
 $("#step2").addEventListener("change",()=>{$("#addrWrap").hidden=delNow()!=="Domicilio";renderCart()});
@@ -574,7 +597,7 @@ $("#step2").addEventListener("submit",e=>e.preventDefault());
 $("#toStep2").addEventListener("click",()=>{if(!ids().length)return;setStep(2);$("#cName").focus()});
 $("#backStep").addEventListener("click",()=>setStep(1));
 const orderPayload=()=>({code:orderCode,items:ids().map(id=>({id,qty:cart[id]})),name:$("#cName").value.trim(),phone:$("#cPhone").value.trim(),payer:$("#cPayer").value.trim(),holder:$("#cHolder").value.trim(),delivery:delNow(),town:delNow()==="Domicilio"?townNow():"Sahagún",address:delNow()==="Domicilio"?$("#cAddr").value.trim():"",note:$("#note").value.trim()});
-$("#sendWa").addEventListener("click",e=>{const m=checkCo();if(m.length){e.preventDefault();$("#coErr").textContent=`Falta ${m.join(", ")}.`;return}
+$("#sendWa").addEventListener("click",e=>{const m=checkCo();if(m.length){e.preventDefault();$("#coErr").textContent=`Falta ${m.join(", ")}.`;$("#coErr").scrollIntoView({block:"center",behavior:"smooth"});toast(fuera()&&unidades()<MIN_FUERA?`Fuera de Sahagún el mínimo es de ${MIN_FUERA} productos`:"Faltan datos del pedido");return}
   try{fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(orderPayload()),keepalive:true}).catch(()=>{})}catch(err){}toast("Abriendo WhatsApp con tu pedido");setTimeout(()=>{orderCode=newCode();renderCart()},1500)});
 const root=$("#cartRoot"),drawer=$("#drawer");
 const openCart=()=>{root.classList.add("open");drawer.setAttribute("aria-hidden","false");$("#closeCart").focus()};
