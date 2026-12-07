@@ -1,0 +1,16 @@
+MERAKI PARFAITS - PÁGINA WEB
+
+Carpetas y archivos:
+- index.html ............ la tienda
+- panel/index.html ...... panel privado de pedidos (entrar con la clave ADMIN_KEY)
+- img/ .................. fotos y logos
+- netlify/functions/ .... servidor: pedidos (orders.mjs) y reseñas (reviews.mjs)
+- netlify.toml, package.json ... configuración para Netlify
+- robots.txt, sitemap.xml ...... archivos para Google
+
+Variable que hay que crear en Netlify (Project configuration > Environment variables):
+- ADMIN_KEY = una clave larga que solo conozca la dueña (mínimo 8 caracteres)
+
+Direcciones cuando esté publicada:
+- Tienda: https://meraki-parfaits.netlify.app
+- Panel:  https://meraki-parfaits.netlify.app/panel/

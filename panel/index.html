@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedidos Meraki</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+/* VOICE: libreta de pedidos de la cocina: directa, rápida, sin adornos.
+   IDEA: la comanda: cada pedido es una ficha que avanza de estado.
+   PICTURE: la fila de cifras del día y la lista de fichas con su estado de color.
+   COLOUR and TYPE: rojo Meraki para acciones, dorado para pendientes, verde solo para pagado/entregado; Outfit.
+   LAYOUT: barra roja, cifras, caja para pegar, filtros y lista; una columna en celular. */
+:root{color-scheme:light dark;--red:#C4122F;--redD:#8E0B22;--gold:#D9A441;--bg:light-dark(#FFFFFF,#1C0A10);--soft:light-dark(#FFF6F2,#2A1018);--ink:light-dark(#2A1A12,#FBEFEA);--mute:light-dark(#6B5A50,#CDB6AE);--line:light-dark(#EADBD3,#47222C);--card:light-dark(#FFFFFF,#241016);--ok:#1F8F4E}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+.band{padding:clamp(18px,3vw,32px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:600 15px Outfit,sans-serif;cursor:pointer;background:var(--red);color:#fff}
+.btn:hover{background:var(--redD)}.btn.ghost{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--red);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{font:400 34px/1 Yellowtail,cursive}
+.top p{margin:0;opacity:.85;font-size:15px}
+.top .sp{margin-left:auto}
+#sync{font-size:14px;opacity:.9}
+</style>
+<header class="band top"><div class="wrap">
+  <h1>Meraki</h1><p>Pedidos</p>
+  <span class="sp" id="sync"></span>
+</div></header>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{background:var(--card);border-radius:20px;padding:16px 18px;border:1px solid var(--line)}
+.stat span{display:block;color:var(--mute);font-size:14px}
+.stat strong{display:block;font-size:clamp(28px,3.6vw,40px);font-weight:800;line-height:1.1;white-space:nowrap}
+.stat small{color:var(--mute);font-size:13px}
+.stat.hl strong{color:var(--red)}
+.prep{margin-top:12px;background:var(--card);border-radius:20px;padding:14px 18px;border:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.prep b{margin-right:6px}
+.chip{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="statsBox" hidden><div class="wrap">
+  <div class="stats">
+    <div class="stat hl"><span>Pedidos de hoy</span><strong id="sToday">0</strong><small id="sTodayS">–</small></div>
+    <div class="stat"><span>Por confirmar pago</span><strong id="sPend">0</strong><small>Revisar en Nequi</small></div>
+    <div class="stat"><span>Por entregar</span><strong id="sDeliver">0</strong><small>Pagados o en preparación</small></div>
+    <div class="stat"><span>Vendido este mes</span><strong id="sMonth">$0</strong><small id="sMonthS">Solo pedidos pagados</small></div>
+  </div>
+  <div class="prep" id="prep"><b>Para preparar:</b><span class="chip">Nada pendiente</span></div>
+</div></section>
+
+<style>
+.login{background:var(--card);border-radius:24px;padding:22px;border:1px solid var(--line);display:grid;gap:10px;max-width:460px}
+.login h2{font-size:24px}.login p{margin:0;color:var(--mute);font-size:15px}
+.login input{min-height:46px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px Outfit;padding:0 14px}
+#loginMsg{color:var(--red);font-weight:600;font-size:14px;margin:0}
+.rvs{display:grid;gap:10px}
+.rvi{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:12px 16px;display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.rvi p{margin:4px 0 0;font-size:15px}.rvi small{color:var(--mute)}
+.rvi .st{color:var(--gold)}
+h2.sec{font-size:24px;margin:28px 0 12px}
+</style>
+<section class="band" style="padding-top:0" id="loginBox"><div class="wrap">
+  <form class="login" id="loginForm" novalidate>
+    <h2>Entrar al panel</h2>
+    <p>Escribe la clave del panel. Es la misma que se puso en Netlify como ADMIN_KEY.</p>
+    <input id="key" type="password" autocomplete="current-password" aria-label="Clave del panel">
+    <p id="loginMsg" role="alert"></p>
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+</div></section>
+
+<style>
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Outfit;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.tabs em{font-style:normal;opacity:.75;margin-left:4px}
+#q{flex:1;min-width:180px;min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:16px Outfit;padding:0 16px}
+.list{display:grid;gap:12px}
+.ord{background:var(--card);border-radius:20px;border:1px solid var(--line);padding:16px 18px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:16px;align-items:start;border-left:6px solid var(--st)}
+.ord h3{font-size:19px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ord h3 small{font-size:13px;color:var(--mute);font-weight:500}
+.tag{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--st);color:#fff;white-space:nowrap}
+.ord ul{margin:6px 0 0;padding:0 0 0 18px;font-size:15px}
+.ord .who{font-size:15px;color:var(--mute);display:grid;gap:2px}
+.ord .who b{color:var(--ink)}
+.ord .tot{font-size:24px;font-weight:800;white-space:nowrap;text-align:right}
+.acts{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.acts .btn{min-height:40px;font-size:14px;white-space:nowrap}
+.acts select{min-height:40px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:14px Outfit;padding:0 8px}
+.del{background:none;border:0;color:var(--mute);font:500 13px Outfit;cursor:pointer;text-decoration:underline;min-height:32px}
+.empty{background:var(--card);border-radius:20px;padding:28px;text-align:center;color:var(--mute)}
+@media(max-width:860px){.ord{grid-template-columns:1fr}.ord .tot{text-align:left}.acts{flex-direction:row;flex-wrap:wrap}}
+</style>
+<section class="band" style="padding-top:0" id="listBox" hidden><div class="wrap">
+  <div class="bar">
+    <div class="tabs" id="tabs" role="group" aria-label="Filtrar por estado"></div>
+    <input id="q" type="search" placeholder="Buscar por código, nombre o celular" aria-label="Buscar pedido">
+  </div>
+  <div class="list" id="list"><div class="empty">Cargando pedidos…</div></div>
+  <h2 class="sec">Reseñas publicadas</h2>
+  <p style="margin:-4px 0 12px;color:var(--mute);font-size:15px">Si alguna reseña es falsa u ofensiva, bórrala desde aquí.</p>
+  <div class="rvs" id="rvs"></div>
+  <p style="margin-top:20px"><button class="btn ghost" type="button" id="logout">Salir del panel</button></p>
+</div></section>
+
+<style>
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:#2A1A12;color:#fff;padding:12px 20px;border-radius:999px;z-index:60;transition:transform .3s;font-weight:500;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+</style>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const ST=[
+  {v:"pendiente",t:"Por confirmar pago",c:"#D9A441",next:"pagado",nextT:"Pago confirmado"},
+  {v:"pagado",t:"Pagado",c:"#1F8F4E",next:"preparando",nextT:"Empezar a preparar"},
+  {v:"preparando",t:"En preparación",c:"#C4122F",next:"entregado",nextT:"Marcar entregado"},
+  {v:"entregado",t:"Entregado",c:"#6B5A50",next:null},
+  {v:"cancelado",t:"Cancelado",c:"#9A8F8A",next:null}
+];
+const PAID=["pagado","preparando","entregado"];
+const $=s=>document.querySelector(s);
+const fmt=n=>"$"+Math.round(n||0).toLocaleString("es-CO");
+const toast=t=>{const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove("show"),2000)};
+const dayKey=t=>{const d=new Date(t);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+const money=s=>Number(String(s||"").replace(/[^\d]/g,""))||0;
+let KEY="",orders=[],reviews=[],filter="activos",query="",pollT=null;
+
+function renderTabs(){
+  const n=v=>v==="activos"?orders.filter(o=>!["entregado","cancelado"].includes(o.status)).length:v==="todos"?orders.length:orders.filter(o=>o.status===v).length;
+  const tabs=[{v:"activos",t:"Activos"},...ST.map(s=>({v:s.v,t:s.t})),{v:"todos",t:"Todos"}];
+  $("#tabs").innerHTML=tabs.map(x=>`<button type="button" data-f="${x.v}" aria-pressed="${filter===x.v}">${x.t}<em>${n(x.v)}</em></button>`).join("");
+}
+function renderStats(){
+  const today=dayKey(Date.now()),now=new Date();
+  const tod=orders.filter(o=>dayKey(o.at)===today&&o.status!=="cancelado");
+  $("#sToday").textContent=tod.length;
+  $("#sTodayS").textContent=tod.length?`${fmt(tod.reduce((s,o)=>s+o.total,0))} en pedidos`:"Aún no hay pedidos hoy";
+  $("#sPend").textContent=orders.filter(o=>o.status==="pendiente").length;
+  $("#sDeliver").textContent=orders.filter(o=>o.status==="pagado"||o.status==="preparando").length;
+  const month=orders.filter(o=>PAID.includes(o.status)&&new Date(o.at).getMonth()===now.getMonth()&&new Date(o.at).getFullYear()===now.getFullYear());
+  $("#sMonth").textContent=fmt(month.reduce((s,o)=>s+o.total,0));
+  $("#sMonthS").textContent=`${month.length} pedido${month.length===1?"":"s"} pagado${month.length===1?"":"s"}`;
+  const need={};orders.filter(o=>["pendiente","pagado","preparando"].includes(o.status)).forEach(o=>(o.items||[]).forEach(i=>{need[i.name]=(need[i.name]||0)+i.qty}));
+  const prep=$("#prep");prep.innerHTML="<b>Para preparar:</b>";
+  const keys=Object.keys(need).sort((a,b)=>need[b]-need[a]);
+  if(!keys.length){const c=document.createElement("span");c.className="chip";c.textContent="Nada pendiente";prep.appendChild(c)}
+  keys.forEach(k=>{const c=document.createElement("span");c.className="chip";c.textContent=`${need[k]} × ${k}`;prep.appendChild(c)});
+}
+function renderList(){
+  let rows=orders.slice().sort((a,b)=>b.at-a.at);
+  if(filter==="activos")rows=rows.filter(o=>!["entregado","cancelado"].includes(o.status));
+  else if(filter!=="todos")rows=rows.filter(o=>o.status===filter);
+  const q=query.toLowerCase();
+  if(q)rows=rows.filter(o=>[o.code,o.name,o.phone,o.payer].join(" ").toLowerCase().includes(q));
+  const list=$("#list");list.innerHTML="";
+  if(!rows.length){const e=document.createElement("div");e.className="empty";e.textContent=orders.length?"No hay pedidos con este filtro.":"Todavía no hay pedidos. Aparecerán aquí solos cuando un cliente envíe su pedido desde la página.";list.appendChild(e);return}
+  rows.forEach(o=>{
+    const st=ST.find(s=>s.v===o.status)||ST[0];
+    const el=document.createElement("article");el.className="ord";el.style.setProperty("--st",st.c);
+    el.innerHTML=`<div><h3><span class="c"></span><span class="tag"></span><small class="d"></small></h3><ul></ul></div><div class="who"></div><div class="acts"><div class="tot"></div></div>`;
+    el.querySelector(".c").textContent=o.code||"Sin código";
+    el.querySelector(".tag").textContent=st.t;
+    el.querySelector(".d").textContent=new Date(o.at).toLocaleString("es-CO",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+    const ul=el.querySelector("ul");(o.items||[]).forEach(i=>{const li=document.createElement("li");li.textContent=`${i.qty} × ${i.name}`;ul.appendChild(li)});
+    const who=el.querySelector(".who");
+    [["Cliente",o.name],["Celular",o.phone],["Paga desde Nequi",[o.payer,o.holder?"titular "+o.holder:""].filter(Boolean).join(", ")],["Entrega",o.delivery==="Recoger"?"Recoger en Sahagún":[o.town,o.address].filter(Boolean).join(", ")],["Comentario",o.note]].forEach(([k,v])=>{if(!v)return;const d=document.createElement("div");const b=document.createElement("b");b.textContent=k+": ";d.appendChild(b);d.appendChild(document.createTextNode(v));who.appendChild(d)});
+    el.querySelector(".tot").textContent=fmt(o.total);
+    const acts=el.querySelector(".acts");
+    if(st.next){const b=document.createElement("button");b.className="btn";b.type="button";b.textContent=st.nextT;b.onclick=()=>setStatus(o,st.next);acts.appendChild(b)}
+    const sel=document.createElement("select");sel.setAttribute("aria-label","Cambiar estado de "+(o.code||"pedido"));
+    ST.forEach(s=>{const op=document.createElement("option");op.value=s.v;op.textContent=s.t;if(s.v===o.status)op.selected=true;sel.appendChild(op)});
+    sel.onchange=()=>setStatus(o,sel.value);acts.appendChild(sel);
+    const del=document.createElement("button");del.className="del";del.type="button";del.textContent="Borrar";
+    let armed=false;del.onclick=()=>{if(!armed){armed=true;del.textContent="Toca otra vez para borrar";setTimeout(()=>{armed=false;del.textContent="Borrar"},3000);return}remove(o)};
+    acts.appendChild(del);
+    list.appendChild(el);
+  });
+}
+const render=()=>{renderTabs();renderStats();renderList()};
+
+const api=(path,opt={})=>fetch(path,{...opt,cache:"no-store",headers:{"Content-Type":"application/json","x-admin-key":KEY,...(opt.headers||{})}});
+async function setStatus(o,v){try{const r=await api("/api/orders",{method:"PATCH",body:JSON.stringify({code:o.code,status:v})});if(!r.ok)throw 0;o.status=v;render();toast(`${o.code}: ${ST.find(s=>s.v===v).t}`)}catch(e){toast("No se pudo guardar el cambio")}}
+async function remove(o){try{const r=await api("/api/orders?code="+encodeURIComponent(o.code),{method:"DELETE"});if(!r.ok)throw 0;orders=orders.filter(x=>x!==o);render();toast("Pedido borrado")}catch(e){toast("No se pudo borrar")}}
+function renderReviewsAdmin(){
+  const box=$("#rvs");box.innerHTML="";
+  if(!reviews.length){const e=document.createElement("div");e.className="empty";e.textContent="Todavía no hay reseñas.";box.appendChild(e);return}
+  reviews.forEach(r=>{const el=document.createElement("div");el.className="rvi";el.innerHTML=`<div><b></b> <span class="st"></span><br><small></small><p></p></div>`;
+    el.querySelector("b").textContent=r.name;el.querySelector(".st").textContent="★".repeat(r.stars)+"☆".repeat(5-r.stars);
+    el.querySelector("small").textContent=new Date(r.at).toLocaleDateString("es-CO",{day:"numeric",month:"short",year:"numeric"});el.querySelector("p").textContent=r.text;
+    const d=document.createElement("button");d.className="del";d.type="button";d.textContent="Borrar";let armed=false;
+    d.onclick=async()=>{if(!armed){armed=true;d.textContent="Toca otra vez";setTimeout(()=>{armed=false;d.textContent="Borrar"},3000);return}
+      try{const x=await api("/api/reviews?device="+encodeURIComponent(r.device),{method:"DELETE"});if(!x.ok)throw 0;reviews=reviews.filter(y=>y!==r);renderReviewsAdmin();toast("Reseña borrada")}catch(e){toast("No se pudo borrar")}};
+    el.appendChild(d);box.appendChild(el)});
+}
+async function load(first){
+  try{
+    const r=await api("/api/orders");
+    if(r.status===401){logout("Clave incorrecta.");return}
+    if(!r.ok)throw 0;
+    const data=await r.json();
+    const before=orders.length;
+    orders=(Array.isArray(data)?data:[]).map(x=>({code:String(x.code||""),items:Array.isArray(x.items)?x.items.map(i=>({qty:Number(i.qty)||0,name:String(i.name||""),subtotal:Number(i.subtotal)||0})):[],total:Number(x.total)||0,name:String(x.name||""),phone:String(x.phone||""),payer:String(x.payer||""),holder:String(x.holder||""),delivery:String(x.delivery||""),town:String(x.town||""),address:String(x.address||""),note:String(x.note||""),status:String(x.status||"pendiente"),at:Number(x.at)||Date.now()}));
+    if(!first&&orders.length>before)toast("Llegó un pedido nuevo");
+    render();
+    const rv=await api("/api/reviews");if(rv.ok){reviews=await rv.json();renderReviewsAdmin()}
+    $("#sync").textContent="Actualizado "+new Date().toLocaleTimeString("es-CO",{hour:"numeric",minute:"2-digit"});
+  }catch(e){$("#sync").textContent="Sin conexión, reintentando…"}
+}
+function logout(msg){KEY="";try{sessionStorage.removeItem("meraki-key")}catch(e){}clearInterval(pollT);$("#statsBox").hidden=true;$("#listBox").hidden=true;$("#loginBox").hidden=false;$("#loginMsg").textContent=msg||"";$("#sync").textContent=""}
+async function login(k){KEY=k;$("#loginMsg").textContent="";const r=await api("/api/orders").catch(()=>null);
+  if(!r||r.status===401){logout(r?"Clave incorrecta.":"No hay conexión.");return}
+  try{sessionStorage.setItem("meraki-key",k)}catch(e){}
+  $("#loginBox").hidden=true;$("#statsBox").hidden=false;$("#listBox").hidden=false;await load(true);clearInterval(pollT);pollT=setInterval(()=>load(false),20000)}
+$("#loginForm").addEventListener("submit",e=>{e.preventDefault();const k=$("#key").value.trim();if(k)login(k)});
+$("#logout").addEventListener("click",()=>logout(""));
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;filter=b.dataset.f;renderTabs();renderList()});
+$("#q").addEventListener("input",e=>{query=e.target.value.trim();renderList()});
+render();
+try{const k=sessionStorage.getItem("meraki-key");if(k)login(k)}catch(e){}
+}
+</script>
+</body>
+</html>

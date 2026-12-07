@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meraki Parfaits · Yogur griego y parfaits en Sahagún</title>
+<link rel="canonical" href="https://meraki-parfaits.netlify.app/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#C4122F">
+<meta name="description" content="Meraki Parfaits: yogur griego artesanal y parfaits con fruta fresca en Sahagún, Córdoba. Domicilios hasta Montería y Sincelejo. Personaliza tu parfait, pide en línea y paga por Nequi.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meraki-parfaits.netlify.app/">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Meraki Parfaits · Nutrición que inspira">
+<meta property="og:description" content="Yogur griego artesanal y parfaits con fruta fresca en Sahagún. Domicilios hasta Montería y Sincelejo. Pide en línea y paga por Nequi.">
+<meta property="og:image" content="https://meraki-parfaits.netlify.app/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FoodEstablishment","name":"Meraki Parfaits","slogan":"Nutrición que inspira","description":"Emprendimiento de yogur griego artesanal y parfaits con frutas frescas en Sahagún, Córdoba. Domicilios hasta Montería y Sincelejo.","url":"https://meraki-parfaits.netlify.app/","logo":"https://meraki-parfaits.netlify.app/img/logo-meraki.png","image":"https://meraki-parfaits.netlify.app/img/og.jpg","servesCuisine":"Postres saludables","priceRange":"$5.000 - $18.000","currenciesAccepted":"COP","paymentAccepted":"Nequi","address":{"@type":"PostalAddress","addressLocality":"Sahagún","addressRegion":"Córdoba","addressCountry":"CO"},"areaServed":[{"@type":"City","name":"Sahagún"},{"@type":"City","name":"Montería"},{"@type":"City","name":"Sincelejo"}],"sameAs":["https://www.instagram.com/merakiparfaits","https://www.tiktok.com/@meraki.parfaits","https://www.facebook.com/shirlyjz"]}
+</script>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M14 18h36l-4 40H18z' fill='%23fff' stroke='%23C4122F' stroke-width='4'/%3E%3Ccircle cx='32' cy='14' r='9' fill='%23C4122F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fresco, cercano, de antojo saludable; frases cortas en español de la costa.
+   IDEA: la página es un vaso de parfait: cada sección es una capa (fresa, yogurt, granola).
+   PICTURE: el vaso real en grande + un vaso dibujado que se arma en vivo con tamaño y base.
+   COLOUR and TYPE: rojo fresa dominante, blanco yogurt, dorado granola de acento; Outfit + Yellowtail solo para la marca.
+   LAYOUT: bandas a todo el ancho que alternan capas; contenido hasta 1240px; en celular todo en una columna. */
+:root{color-scheme:light dark;--red:#C4122F;--redD:#8E0B22;--gold:#D9A441;--goldL:#F3E2BC;--bg:light-dark(#FFFFFF,#1C0A10);--soft:light-dark(#FFF6F2,#2A1018);--ink:light-dark(#2A1A12,#FBEFEA);--mute:light-dark(#6B5A50,#CDB6AE);--line:light-dark(#EADBD3,#47222C);--card:light-dark(#FFFFFF,#241016)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0;font-weight:800}
+h2{font-size:clamp(32px,4.4vw,48px)}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 16px Outfit,sans-serif;cursor:pointer;text-decoration:none}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.lead{font-size:17px;color:var(--mute);max-width:60ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--red);color:#fff;padding:10px max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font:400 34px/1 Yellowtail,cursive;color:#fff;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.top .brand img{width:52px;height:52px;border-radius:50%;background:#fff;padding:2px}
+.brand small{font:600 11px Outfit,sans-serif;letter-spacing:.06em;display:block;margin-top:-2px;opacity:.85}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:500}
+.nav a:hover{background:rgba(255,255,255,.14)}
+.cartbtn{background:#fff;color:var(--red);position:relative}
+.cartbtn b{background:var(--gold);color:#2A1A12;border-radius:999px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px;padding:0 6px}
+@media(max-width:700px){.nav{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#inicio"><img src="img/logo-sello.webp" width="52" height="52" alt=""><span>Meraki<small>PARFAITS</small></span></a>
+  <nav class="nav" aria-label="Secciones"><a href="#arma">Personaliza</a><a href="#catalogo">Catálogo</a><a href="#nosotros">Nosotros</a><a href="#resenas">Reseñas</a><a href="#pedir">Pedidos y pagos</a></nav>
+  <button class="btn cartbtn" id="openCart" aria-label="Abrir carrito">Carrito <b id="count">0</b></button>
+</div></header>
+
+<style>
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(42px,6.4vw,84px);letter-spacing:-.02em}
+.hero .tag{font:400 clamp(28px,3vw,40px)/1 Yellowtail,cursive;color:var(--goldL);margin:0 0 14px}
+.hero p.lead{color:#FFE4E4;margin:20px 0 28px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:clamp(40px,6vw,88px)}
+.b-white{background:#fff;color:var(--red)}.b-white:hover{background:var(--goldL)}
+.b-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}.b-ghost:hover{background:rgba(255,255,255,.12)}
+.cup{position:relative;justify-self:center;width:min(440px,100%)}
+.cup img{display:block;width:100%;height:auto;border-radius:28px 28px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.25)}
+.price-badge{position:absolute;left:-14px;top:22%;background:var(--gold);color:#2A1A12;border-radius:20px;padding:12px 16px;font-weight:600;line-height:1.2;box-shadow:0 10px 30px rgba(0,0,0,.2);animation:bob 4s ease-in-out infinite}
+.price-badge strong{display:block;font-size:26px}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.wave{display:block;width:100%;height:46px;color:var(--bg)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .acts{padding-bottom:28px}.cup{width:min(340px,86%)}.price-badge{left:-8px}}
+</style>
+<section class="band hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <p class="tag">Nutrición que inspira</p>
+      <h1>Yogurt griego, granola y fruta fresca en capas.</h1>
+      <p class="lead">Parfaits hechos a mano en vasos de 9 y 12 onzas, con base natural, de arequipe o de mermelada. También vendemos el yogurt griego solo, en medio litro y litro, y una versión salada de 250 g para tus comidas.</p>
+      <div class="acts"><a class="btn b-white" href="#arma">Personaliza tu parfait</a><a class="btn b-ghost" href="#catalogo">Ver catálogo</a></div>
+    </div>
+    <div class="cup">
+      <img src="img/p9-arequipe.webp" width="836" height="971" alt="Parfait Meraki de arequipe con yogurt griego, granola y fresas en vaso con tapa de domo">
+      <div class="price-badge">Desde<strong>$8.000</strong></div>
+    </div>
+  </div>
+</section>
+<svg class="wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true" style="background:var(--red)"><path d="M0 46V20c120 18 240 26 360 18S600 6 720 6s240 24 360 30 240-6 360-22v32z" fill="currentColor"/></svg>
+
+<style>
+.builder{background:var(--bg)}
+.b-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.pcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--card);border-radius:32px;overflow:hidden;box-shadow:0 24px 60px rgba(142,11,34,.12);border:1px solid var(--line)}
+.pc-media{position:relative;background:#F4EFEA;display:flex;flex-direction:column}
+.pc-main{position:relative;flex:1;min-height:360px}
+.pc-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s ease}
+.pc-main img.fade{opacity:0}
+.pc-badge{position:absolute;left:16px;top:16px;background:var(--red);color:#fff;font-weight:700;border-radius:999px;padding:6px 14px;font-size:15px}
+.thumbs{display:flex;gap:10px;padding:12px;background:rgba(255,255,255,.6)}
+.thumbs button{width:64px;height:64px;padding:0;border-radius:14px;overflow:hidden;border:3px solid transparent;cursor:pointer;background:none}
+.thumbs button[aria-pressed=true]{border-color:var(--red)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.pc-body{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:14px}
+.pc-rate{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:15px}
+.pc-rate b{color:var(--gold);letter-spacing:1px;font-size:18px}
+.pc-body h3{font-size:clamp(26px,3vw,34px)}
+.pc-body>p{margin:0;color:var(--mute)}
+.pc-price{display:flex;align-items:baseline;gap:10px}
+.pc-price strong{font-size:38px;font-weight:800;color:var(--red);white-space:nowrap}
+.pc-price span{color:var(--mute);font-size:15px;white-space:nowrap}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:700;font-size:16px;margin-bottom:8px}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0}
+.opt label{display:flex;flex-direction:column;min-height:44px;padding:8px 16px;border-radius:14px;border:2px solid var(--line);cursor:pointer;font-weight:600;background:var(--card)}
+.opt label small{font-weight:400;color:var(--mute);font-size:13px}
+.opt input:checked+label{border-color:var(--red);background:light-dark(#FFF0F0,#3A1420)}
+.opt input:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
+.sw label{flex-direction:row;align-items:center;gap:10px}
+.sw label span small{display:block}
+.sw i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.12);flex:none}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:999px;background:var(--card)}
+.qty button{width:44px;height:44px;border:0;background:none;font:600 22px Outfit;color:var(--ink);cursor:pointer;border-radius:999px}
+.qty output{min-width:34px;text-align:center;font-weight:700}
+.b-red{background:var(--red);color:#fff}.b-red:hover{background:var(--redD)}
+.addrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.addrow .btn{flex:1;min-width:200px}
+.incl{display:flex;gap:8px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.incl li{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:14px}
+@media(max-width:860px){.pcard{grid-template-columns:1fr}.pc-main{min-height:0;aspect-ratio:1}}
+</style>
+<section class="band builder" id="arma">
+  <div class="wrap">
+    <div class="b-head"><div><h2>Personaliza tu parfait</h2><p class="lead" style="margin:10px 0 0">Elige el tamaño y la base. La foto y el precio cambian con lo que eliges.</p></div></div>
+    <form class="pcard" id="builderForm" novalidate>
+      <div class="pc-media">
+        <div class="pc-main"><img id="pcImg" src="img/p9-natural.webp" alt="" width="600" height="600"><span class="pc-badge" id="pcBadge">9 oz</span></div>
+        <div class="thumbs" id="pcThumbs" role="group" aria-label="Elegir base por foto"></div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-rate" id="pcRate"><b>☆☆☆☆☆</b><span>Sin reseñas todavía</span></div>
+        <h3 id="pcName">Parfait 9 oz natural</h3>
+        <p id="pcDesc"></p>
+        <ul class="incl" aria-label="Incluye"><li>Yogurt griego</li><li>Granola</li><li>Fresa</li></ul>
+        <div class="pc-price"><strong id="pcPrice">$8.000</strong><span id="pcUnit"></span></div>
+        <fieldset><legend>Tamaño</legend><div class="opts" id="sizeOpts"></div></fieldset>
+        <fieldset><legend>Base</legend><div class="opts sw" id="baseOpts"></div></fieldset>
+        <div class="addrow">
+          <div class="qty" aria-label="Cantidad"><button type="button" id="qMinus" aria-label="Quitar uno">−</button><output id="qOut">1</output><button type="button" id="qPlus" aria-label="Agregar uno">+</button></div>
+          <button class="btn b-red" type="submit" id="addBuilt">Agregar al carrito</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+.catalog{background:var(--goldL);color:#2A1A12}
+:root[data-theme=dark] .catalog{background:#3A2412;color:#FBEFEA}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .catalog{background:#3A2412;color:#FBEFEA}}
+.cat-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.55);padding:5px;border-radius:999px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:none;font:600 15px Outfit;color:inherit;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.know{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0 0 28px}
+.know div{background:rgba(255,255,255,.55);border-radius:20px;padding:18px 20px}
+:root[data-theme=dark] .know div{background:rgba(0,0,0,.2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .know div{background:rgba(0,0,0,.2)}}
+.know h3{font-size:20px;margin-bottom:6px}.know p{margin:0;font-size:15px}
+@media(max-width:760px){.know{grid-template-columns:1fr}}
+.prod{background:var(--card);color:var(--ink);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.prod figure{margin:0;aspect-ratio:1;overflow:hidden;background:#EEE}
+.prod img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.prod:hover img{transform:scale(1.05)}
+.prod .info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod h3{font-size:19px;font-weight:700}
+.prod p{margin:0;font-size:15px;color:var(--mute)}
+.prod .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;gap:10px}
+.prod .pr{font-size:22px;font-weight:800;color:var(--red);white-space:nowrap}
+.add{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--red);background:none;color:var(--red);font:600 15px Outfit;cursor:pointer}
+.add:hover,.add.ok{background:var(--red);color:#fff}
+</style>
+<section class="band catalog" id="catalogo">
+  <div class="wrap">
+    <div class="cat-head">
+      <div><h2>Catálogo</h2><p class="lead" style="color:inherit;opacity:.8;margin:10px 0 0">Nueve productos, precios en pesos colombianos.</p></div>
+      <div class="tabs" role="group" aria-label="Filtrar catálogo">
+        <button type="button" data-f="all" aria-pressed="true">Todo</button>
+        <button type="button" data-f="parfait" aria-pressed="false">Parfaits</button>
+        <button type="button" data-f="yogurt" aria-pressed="false">Yogurt griego</button>
+      </div>
+    </div>
+    <div class="know">
+      <div><h3>Yogurt griego</h3><p>Lácteo fermentado con cultivos lácticos y con parte del suero separado. Por eso es espeso, cremoso y de sabor ligeramente ácido. Aporta proteínas y calcio, y puede tener microorganismos vivos beneficiosos. Sirve para comer solo o para preparar otras recetas. También lo tenemos salado, para acompañar tus comidas.</p></div>
+      <div><h3>Parfait</h3><p>Yogurt griego, frutas frescas y granola en capas, con una mezcla balanceada de sabores y texturas. Aporta proteínas, vitaminas, minerales y fibra, según los ingredientes. Es una opción práctica para el desayuno o la merienda.</p></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.portrait{position:relative;margin:0;background:var(--goldL);border-radius:200px 200px 28px 28px}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:200px 200px 28px 28px;mix-blend-mode:multiply}
+.portrait figcaption{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);background:var(--red);color:#fff;border-radius:999px;padding:10px 22px;font-weight:600;white-space:nowrap}
+.about .meaning{font:400 clamp(26px,3vw,34px)/1.1 Yellowtail,cursive;color:var(--red);margin:0 0 10px}
+.about p.body{font-size:17px;max-width:62ch;margin:16px 0 0}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.values div{background:var(--soft);border-radius:20px;padding:16px}
+.values b{display:block;font-size:17px;margin-bottom:4px}.values span{font-size:15px;color:var(--mute)}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}.portrait{max-width:360px;margin:0 auto 18px}}
+@media(max-width:560px){.values{grid-template-columns:1fr}}
+</style>
+<section class="band about" id="nosotros">
+  <div class="wrap">
+    <figure class="portrait"><img src="img/fundadora.webp" width="640" height="840" alt="Fundadora de Meraki Parfaits" loading="lazy"><figcaption>Fundadora de Meraki</figcaption></figure>
+    <div>
+      <p class="meaning">Meraki: hacer algo con el alma</p>
+      <h2>Yogur griego artesanal hecho con amor</h2>
+      <p class="body">Meraki Parfaits es un emprendimiento dedicado a la elaboración y comercialización de yogur griego artesanal y parfaits, combinando cremosidad, frescura y sabor en cada producto. Ofrecemos opciones deliciosas con ingredientes de calidad y frutas frescas, pensadas tanto para personas fitness como para quienes disfrutan de un buen antojo.</p>
+      <p class="body">Inspirados en el significado de Meraki, ponemos amor, creatividad, pasión y entrega en cada producto, dejando nuestra esencia en cada creación. Además, promovemos el bienestar, la alimentación consciente y el aprovechamiento de frutas de descarte, contribuyendo a reducir el desperdicio de alimentos y al desarrollo sostenible de nuestra región.</p>
+      <div class="values">
+        <div><b>Fitness y antojo</b><span>Opciones para cuidarte y para darte un gusto.</span></div>
+        <div><b>Artesanal</b><span>Yogur griego hecho a mano, con ingredientes de calidad.</span></div>
+        <div><b>Menos desperdicio</b><span>Aprovechamos frutas de descarte de la región.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.reviews{background:var(--soft)}
+.rv-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);margin-top:28px;align-items:start}
+.score{display:flex;align-items:baseline;gap:12px}
+.score strong{font-size:clamp(56px,7vw,84px);font-weight:800;line-height:1;color:var(--red)}
+.stars-row{color:var(--gold);font-size:24px;letter-spacing:2px}
+.dist{display:grid;gap:6px;margin:18px 0 26px}
+.dist div{display:grid;grid-template-columns:52px minmax(0,1fr) 30px;gap:10px;align-items:center;font-size:14px;color:var(--mute)}
+.bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);border-radius:999px}
+.rv-form{background:var(--card);border-radius:24px;padding:20px;display:grid;gap:12px}
+.rv-form h3{font-size:22px}
+.starpick{display:flex;gap:2px;border:0;padding:0;margin:0}
+.starpick input{position:absolute;opacity:0;width:1px;height:1px}
+.starpick label{font-size:34px;line-height:1;color:var(--line);cursor:pointer;padding:4px;border-radius:8px}
+.starpick label.on{color:var(--gold)}
+.starpick input:focus-visible+label{outline:3px solid var(--gold)}
+.field{display:grid;gap:4px;font-weight:600;font-size:15px}
+.field input,.field textarea,.field select{width:100%;min-height:46px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:16px Outfit;padding:10px 12px}
+.field textarea{min-height:90px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--red)}
+.hint{font-size:14px;color:var(--mute);margin:0}
+.rv-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.rv{background:var(--card);border-radius:20px;padding:16px 18px}
+.rv header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.rv b{font-size:17px}.rv .st{color:var(--gold);letter-spacing:1px}
+.rv small{color:var(--mute);font-size:13px}
+.rv p{margin:6px 0 0}
+.rv-empty{color:var(--mute);background:var(--card);border-radius:20px;padding:24px;text-align:center}
+@media(max-width:860px){.rv-grid{grid-template-columns:1fr}}
+</style>
+<section class="band reviews" id="resenas">
+  <div class="wrap">
+    <h2>Lo que dicen de Meraki</h2>
+    <p class="lead">Califica tu parfait o tu yogurt y cuéntale a otros cómo te fue.</p>
+    <div class="rv-grid">
+      <div>
+        <div class="score"><strong id="avg">–</strong><div><div class="stars-row" id="avgStars" aria-hidden="true">☆☆☆☆☆</div><span class="hint" id="avgCount">Aún no hay reseñas</span></div></div>
+        <div class="dist" id="dist"></div>
+        <form class="rv-form" id="rvForm" novalidate>
+          <h3 id="rvTitle">Deja tu reseña</h3>
+          <fieldset class="starpick" id="starPick"><legend class="hint" style="margin-bottom:4px">Tu calificación</legend></fieldset>
+          <label class="field">Tu nombre<input id="rvName" maxlength="40" autocomplete="given-name" required></label>
+          <label class="field">¿Qué probaste?<select id="rvProd"></select></label>
+          <label class="field">Comentario<textarea id="rvText" maxlength="400" required></textarea></label>
+          <p class="hint" id="rvMsg" role="status"></p>
+          <button class="btn b-red" type="submit" id="rvSend">Publicar reseña</button>
+        </form>
+      </div>
+      <ul class="rv-list" id="rvList"><li class="rv-empty">Cargando reseñas…</li></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin:32px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--red);padding-top:18px}
+.steps li::before{content:counter(s);font-size:44px;font-weight:800;color:var(--red);line-height:1;display:block;margin-bottom:8px}
+.steps h3{font-size:22px;margin-bottom:6px}.steps p{margin:0;color:var(--mute)}
+.pay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.pay div{border:2px solid var(--line);border-radius:20px;padding:16px}
+.pay b{display:block;font-size:18px;margin-bottom:4px}.pay span{color:var(--mute);font-size:15px}
+.pay-head{margin-top:48px;font-size:28px;margin-bottom:14px}
+.zone{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.zmap{width:100%;height:auto;display:block}
+.ztxt p{margin:0 0 10px}.ztxt ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.ztxt li{display:flex;gap:10px;align-items:flex-start}.ztxt li i{width:16px;height:16px;border-radius:50%;flex:none;margin-top:5px}
+@media(max-width:760px){.zone{grid-template-columns:1fr}}
+.nq{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border:2px solid var(--line);border-radius:24px;padding:18px 20px;background:var(--card)}
+.nq-logo{width:56px;height:56px;border-radius:16px;background:#200020;color:#fff;display:grid;place-items:center;font:800 28px Outfit;flex:none}
+.nq-txt{flex:1;min-width:200px}.nq-txt b{display:block;font-size:20px}.nq-txt span{color:var(--mute);font-size:15px}
+.nq-num{display:block;font-size:clamp(26px,3.4vw,34px);font-weight:800;letter-spacing:.02em;white-space:nowrap;color:var(--ink)}
+@media(max-width:860px){.steps{grid-template-columns:1fr}.pay{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.pay{grid-template-columns:1fr}}
+</style>
+<section class="band" id="pedir">
+  <div class="wrap">
+    <h2>Pedidos y pagos</h2>
+    <ol class="steps">
+      <li><h3>Elige</h3><p>Personaliza tu parfait o agrega productos del catálogo al carrito.</p></li>
+      <li><h3>Completa tus datos</h3><p>En el carrito pones tu nombre, si lo quieres a domicilio (con tu municipio) o lo recoges, y desde qué Nequi pagas.</p></li>
+      <li><h3>Envía por WhatsApp</h3><p>El pedido se escribe solo, con productos, total y forma de pago. Te respondemos para confirmar.</p></li>
+    </ol>
+    <h3 class="pay-head">Zona de entrega</h3>
+    <div class="zone">
+      <svg class="zmap" viewBox="0 0 520 320" role="img" aria-labelledby="zt">
+        <title id="zt">Ruta de domicilios: desde Sahagún hacia Montería y hacia Sincelejo</title>
+        <rect x="0" y="0" width="520" height="320" rx="24" fill="var(--soft)"/>
+        <path d="M300 230 C240 245 160 250 80 236" fill="none" stroke="#C4122F" stroke-width="10" stroke-linecap="round"/>
+        <path d="M300 230 C318 170 322 110 330 60" fill="none" stroke="#D9A441" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="80" cy="236" r="13" fill="#fff" stroke="#C4122F" stroke-width="5"/>
+        <circle cx="330" cy="60" r="13" fill="#fff" stroke="#D9A441" stroke-width="5"/>
+        <circle cx="300" cy="230" r="22" fill="#C4122F"/><circle cx="300" cy="230" r="9" fill="#fff"/>
+        <text x="80" y="278" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="20" fill="var(--ink)">Montería</text>
+        <text x="352" y="66" font-family="Outfit,sans-serif" font-weight="700" font-size="20" fill="var(--ink)">Sincelejo</text>
+        <text x="332" y="236" font-family="Outfit,sans-serif" font-weight="800" font-size="22" fill="var(--red)">Sahagún</text>
+        <text x="332" y="258" font-family="Outfit,sans-serif" font-size="15" fill="var(--mute)">Aquí estamos</text>
+        <text x="190" y="226" text-anchor="middle" font-family="Outfit,sans-serif" font-size="15" fill="var(--mute)">Margen izquierda</text>
+        <text x="300" y="150" text-anchor="end" font-family="Outfit,sans-serif" font-size="15" fill="var(--mute)">Margen derecha</text>
+      </svg>
+      <div class="ztxt">
+        <p>Estamos en <b>Sahagún</b> y llevamos pedidos por la carretera en dos direcciones:</p>
+        <ul>
+          <li><i style="background:#C4122F"></i><span><b>Margen izquierda:</b> desde Sahagún hasta <b>Montería</b>.</span></li>
+          <li><i style="background:#D9A441"></i><span><b>Margen derecha:</b> desde Sahagún hasta <b>Sincelejo</b>.</span></li>
+        </ul>
+        <p class="hint">Si estás en un municipio sobre estas rutas, elígelo en el carrito. Si estás fuera de la zona, escríbenos antes de pagar.</p>
+      </div>
+    </div>
+    <h3 class="pay-head">Forma de pago</h3>
+    <div class="nq">
+      <div class="nq-logo" aria-hidden="true">N</div>
+      <div class="nq-txt"><b>Nequi</b><span>Transfiere el total de tu pedido a este número:</span><strong class="nq-num">311 428 5373</strong></div>
+      <button class="btn b-red nq-copy" type="button" data-copy="3114285373">Copiar número</button>
+    </div>
+    <p class="hint" style="margin-top:14px">Escribe en el mensaje de Nequi el código de tu pedido (por ejemplo MRK-4F7K). Si se te olvida, no pasa nada: en el pedido nos dices desde qué Nequi pagaste y así lo ubicamos. Despachamos cuando el pago aparece en nuestra cuenta Nequi.</p>
+  </div>
+</section>
+
+<style>
+.social{background:var(--red);color:#fff;text-align:center}
+.social h2{color:#fff}
+.slogo{display:block;width:180px;height:180px;margin:0 auto 18px;border-radius:50%;background:#fff;padding:5px}
+.social p{color:#FFE4E4;margin:10px auto 26px}
+.soc{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.soc a{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;background:#fff;color:var(--red);font-weight:600;text-decoration:none}
+.soc a:hover{background:var(--goldL)}
+.soc svg{width:22px;height:22px}
+.foot{background:var(--redD);color:#FFE4E4}
+.foot .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.flogo img{display:block;width:140px;height:140px;border-radius:50%;background:#fff;padding:4px}
+.foot p{margin:0}
+.foot nav{display:flex;gap:16px;flex-wrap:wrap}
+.foot nav a{color:#fff;font-weight:500}
+</style>
+<section class="band social" id="redes">
+  <div class="wrap">
+    <img class="slogo" src="img/logo-meraki.webp" width="180" height="180" alt="Logo de Meraki Parfaits" loading="lazy">
+    <h2>Síguenos</h2>
+    <p>Novedades, sabores nuevos y promociones en nuestras redes.</p>
+    <div class="soc">
+      <a href="https://www.instagram.com/merakiparfaits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram @merakiparfaits</a>
+      <a href="https://www.tiktok.com/@meraki.parfaits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.3c-1.5 0-2.9-.4-4-1.2v6.1A6 6 0 1 1 10.5 9v3.4a2.7 2.7 0 1 0 2.8 2.7V3z"/></svg>TikTok @meraki.parfaits</a>
+      <a href="https://www.facebook.com/shirlyjz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.5c0-.8.5-1 1-1h2.5V2H14c-3 0-4 2-4 4.3V8H7.5v3.5H10V22h4V11.5h3l.5-3.5z"/></svg>Facebook</a>
+    </div>
+  </div>
+</section>
+<footer class="band foot">
+  <div class="wrap">
+    <div class="flogo"><img src="img/logo-meraki.webp" width="140" height="140" alt="Logo de Meraki Parfaits: Nutrición que inspira" loading="lazy"></div>
+    <nav aria-label="Redes sociales"><a href="https://www.instagram.com/merakiparfaits" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@meraki.parfaits" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/shirlyjz" target="_blank" rel="noopener">Facebook</a></nav>
+    <div><a class="btn b-white" href="#arma">Hacer un pedido</a></div>
+  </div>
+</footer>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(28,10,16,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:41;transform:translateX(100%);transition:transform .3s ease,visibility .3s;display:flex;flex-direction:column;visibility:hidden}
+.open .scrim{opacity:1;pointer-events:auto}.open .drawer{transform:none;visibility:visible;box-shadow:-20px 0 60px rgba(0,0,0,.2)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:28px}
+.x{width:44px;height:44px;border-radius:999px;border:0;background:var(--soft);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.back{border:0;background:none;color:var(--red);font:600 15px Outfit;cursor:pointer;min-height:44px;padding:0 4px}
+.pane{flex:1;overflow:auto;padding:8px 20px 20px}
+.items{margin:0;padding:0;list-style:none}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.item b{display:block;font-weight:600;line-height:1.2}.item span{font-size:14px;color:var(--mute);white-space:nowrap}
+.item .qty button{width:36px;height:36px;font-size:18px}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+.df{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:700}
+.co{display:grid;gap:14px;padding-top:8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0}
+.choice label{display:block;min-height:44px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;cursor:pointer;font-weight:600;background:var(--card)}
+.choice label small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.choice input:checked+label{border-color:var(--red);background:light-dark(#FFF0F0,#3A1420)}
+.choice input:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
+.payinfo{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;margin:0}
+.err{color:var(--red);font-weight:600;font-size:14px;margin:0}
+.wa{background:#1F8F4E;color:#fff}.wa:hover{background:#17733e}
+.copy{background:var(--soft);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:#2A1A12;color:#fff;padding:12px 20px;border-radius:999px;z-index:60;transition:transform .3s;font-weight:500;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+</style>
+<div id="cartRoot">
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="dh"><button class="back" id="backStep" type="button" hidden>‹ Volver</button><h2 id="cartTitle">Tu pedido</h2><button class="x" id="closeCart" aria-label="Cerrar carrito">×</button></div>
+    <div class="pane" id="step1"><ul class="items" id="items"></ul></div>
+    <form class="pane" id="step2" hidden novalidate>
+      <div class="co">
+        <label class="field">Nombre<input id="cName" autocomplete="name" maxlength="60"></label>
+        <label class="field">Celular<input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></label>
+        <div class="field">Entrega<div class="seg" role="radiogroup" aria-label="Entrega">
+          <div class="choice"><input type="radio" name="del" id="delD" value="Domicilio" checked><label for="delD">Domicilio<small>Te lo llevamos</small></label></div>
+          <div class="choice"><input type="radio" name="del" id="delR" value="Recoger"><label for="delR">Recoger<small>En Sahagún</small></label></div>
+        </div></div>
+        <div id="addrWrap" class="co" style="padding:0">
+          <label class="field">Municipio<select id="cTown">
+            <option value="">Elige tu municipio</option>
+            <option>Sahagún</option>
+            <option>Montería</option>
+            <option>Sincelejo</option>
+            <option value="ruta-izq">Otro, en la ruta Sahagún – Montería</option>
+            <option value="ruta-der">Otro, en la ruta Sahagún – Sincelejo</option>
+            <option value="fuera">Fuera de esta zona</option>
+          </select></label>
+          <label class="field" id="townOtherWrap" hidden>¿Cuál municipio o vereda?<input id="cTownOther" maxlength="60"></label>
+          <p class="err" id="townWarn" hidden>Ese lugar está fuera de nuestra zona de domicilio. Escríbenos por WhatsApp antes de pagar para ver si podemos llevarlo, o elige Recoger.</p>
+          <label class="field">Dirección y barrio<input id="cAddr" autocomplete="street-address" maxlength="120"></label>
+        </div>
+        <div class="field">Forma de pago
+          <div class="payinfo"><b>Nequi · 311 428 5373</b><br><span id="payInfo"></span><br><button class="btn copy nq-copy" type="button" data-copy="3114285373" style="margin-top:10px;min-height:40px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line)">Copiar número</button> <button class="btn copy" type="button" id="copyCode" style="margin-top:10px;min-height:40px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line)">Copiar código</button></div>
+        </div>
+        <label class="field">Número Nequi desde el que vas a pagar<input id="cPayer" type="tel" inputmode="tel" maxlength="20" placeholder="Si es tu mismo celular, se llena solo"></label>
+        <label class="field">Titular de ese Nequi (si no eres tú)<input id="cHolder" maxlength="60" placeholder="Ej.: mi mamá, Luz Pérez"></label>
+        <p class="hint">Con esto ubicamos tu pago aunque se te olvide escribir el código.</p>
+        <label class="field">Comentario (opcional)<textarea id="note" maxlength="300" placeholder="Hora de entrega, sabor favorito, etc."></textarea></label>
+        <p class="err" id="coErr" role="alert"></p>
+      </div>
+    </form>
+    <div class="df">
+      <div class="total"><span>Total</span><span id="total">$0</span></div>
+      <button class="btn b-red" type="button" id="toStep2">Continuar con datos y pago</button>
+      <a class="btn wa" id="sendWa" href="#" target="_blank" rel="noopener" hidden>Enviar pedido por WhatsApp</a>
+      <button class="btn copy" type="button" id="copyMsg" hidden>Copiar pedido</button>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+// Número de WhatsApp del negocio, con indicativo 57 y sin espacios. Si se deja vacío, WhatsApp pide elegir el contacto.
+const WHATSAPP = "";
+const P = [
+  {id:"p9n",name:"Parfait 9 oz natural",kind:"parfait",size:"9",base:"natural",price:8000,img:"img/p9-natural.webp",desc:"Capas de yogurt griego cremoso, granola crocante y fresa picada. El clásico en tamaño personal, para el desayuno o la merienda."},
+  {id:"p9a",name:"Parfait 9 oz de arequipe",kind:"parfait",size:"9",base:"arequipe",price:8500,img:"img/p9-arequipe.webp",desc:"Yogurt griego, granola y fresa sobre una base de arequipe. El toque dulce para la merienda."},
+  {id:"p9m",name:"Parfait 9 oz de mermelada",kind:"parfait",size:"9",base:"mermelada",price:8500,img:"img/p9-mermelada.webp",desc:"Yogurt griego con capas de mermelada, granola y fresa. Cremoso, fresco y dulce."},
+  {id:"p12n",name:"Parfait 12 oz natural",kind:"parfait",size:"12",base:"natural",price:12000,img:"img/p12-natural.webp",desc:"El clásico de yogurt griego, granola y fresa en vaso grande, con más capas para compartir o para el hambre."},
+  {id:"p12a",name:"Parfait 12 oz de arequipe",kind:"parfait",size:"12",base:"arequipe",price:12500,img:"img/p12-arequipe.webp",desc:"Vaso grande con base de arequipe, yogurt griego, granola y fresa en varias capas."},
+  {id:"p12m",name:"Parfait 12 oz de mermelada",kind:"parfait",size:"12",base:"mermelada",price:12500,img:"img/p12-mermelada.webp",desc:"Vaso grande con mermelada entre capas de yogurt griego, granola y fresa."},
+  {id:"yg1",name:"Yogurt griego 1 litro",kind:"yogurt",price:18000,img:"img/yg-1l.webp",desc:"Natural, espeso y cremoso, con proteína y calcio. Rinde para la semana: solo, con fruta o en tus recetas."},
+  {id:"ygs",name:"Yogurt griego salado 250 g",kind:"yogurt",price:5000,img:"img/yg-salado.webp",fit:"contain",desc:"Salado, artesanal, cremoso y natural. Dale un toque diferente, fresco y delicioso a tus comidas: nutrición, versatilidad y sabor en cada cucharada."},
+  {id:"yg05",name:"Yogurt griego ½ litro",kind:"yogurt",price:9000,img:"img/yg-medio.webp",desc:"Natural, espeso y de sabor ligeramente ácido. Ideal para probarlo o para el desayuno de pocos días."}
+];
+const SIZES=[{v:"9",t:"9 oz",s:"Personal"},{v:"12",t:"12 oz",s:"Grande"}];
+const BASES=[{v:"natural",t:"Natural",s:"Solo yogurt",c:"#FFFDF8"},{v:"arequipe",t:"Arequipe",s:"Base dulce",c:"#C98A3A"},{v:"mermelada",t:"Mermelada",s:"Capas dulces",c:"#8E1B34"}];
+const $=s=>document.querySelector(s);
+const fmt=n=>"$"+n.toLocaleString("es-CO");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cart={};try{cart=JSON.parse(localStorage.getItem("meraki-cart")||"{}")||{}}catch(e){cart={}}
+const save=()=>{try{localStorage.setItem("meraki-cart",JSON.stringify(cart))}catch(e){}};
+const toast=t=>{const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove("show"),1800)};
+
+// Constructor (tarjeta de personalización)
+const radio=(name,o,i,sw)=>`<div class="opt"><input type="radio" name="${name}" id="${name}-${o.v}" value="${o.v}" ${i===0?"checked":""}><label for="${name}-${o.v}">${sw?`<i style="background:${o.c}"></i><span>${o.t}<small>${o.s}</small></span>`:`${o.t}<small>${o.s}</small>`}</label></div>`;
+$("#sizeOpts").innerHTML=SIZES.map((o,i)=>radio("size",o,i)).join("");
+$("#baseOpts").innerHTML=BASES.map((o,i)=>radio("base",o,i,true)).join("");
+let qty=1,lastImg="";
+const pick=()=>{const s=document.querySelector('input[name=size]:checked').value,b=document.querySelector('input[name=base]:checked').value;return P.find(p=>p.size===s&&p.base===b)};
+const drawCup=()=>{
+  const p=pick();
+  $("#pcThumbs").innerHTML=BASES.map(b=>{const q=P.find(x=>x.size===p.size&&x.base===b.v);return `<button type="button" data-base="${b.v}" aria-pressed="${b.v===p.base}" aria-label="Base ${b.t}"><img src="${q.img}" alt=""></button>`}).join("");
+  const img=$("#pcImg");
+  if(lastImg!==p.img){img.classList.add("fade");setTimeout(()=>{img.src=p.img;img.alt=p.name;img.classList.remove("fade")},lastImg?160:0);lastImg=p.img}
+  $("#pcBadge").textContent=p.size+" oz";$("#pcName").textContent=p.name;$("#pcDesc").textContent=p.desc;
+  $("#pcPrice").textContent=fmt(p.price*qty);$("#pcUnit").textContent=qty>1?`${fmt(p.price)} c/u`:"";
+  $("#addBuilt").textContent=`Agregar al carrito · ${fmt(p.price*qty)}`;
+};
+$("#pcThumbs").addEventListener("click",e=>{const b=e.target.closest("button[data-base]");if(!b)return;$("#base-"+b.dataset.base).checked=true;drawCup()});
+$("#builderForm").addEventListener("change",drawCup);
+$("#qMinus").addEventListener("click",()=>{qty=Math.max(1,qty-1);$("#qOut").textContent=qty;drawCup()});
+$("#qPlus").addEventListener("click",()=>{qty=Math.min(50,qty+1);$("#qOut").textContent=qty;drawCup()});
+$("#builderForm").addEventListener("submit",e=>{e.preventDefault();const p=pick();add(p.id,qty);qty=1;$("#qOut").textContent=1;drawCup()});
+
+// Catálogo
+const renderGrid=f=>{$("#grid").innerHTML=P.filter(p=>f==="all"||p.kind===f).map(p=>`<article class="prod"><figure><img src="${p.img}" alt="${esc(p.name)}" loading="lazy" width="600" height="600"${p.fit?' style="object-fit:contain;background:#fff"':""}></figure><div class="info"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="row"><span class="pr">${fmt(p.price)}</span><button class="add" type="button" data-id="${p.id}">Agregar</button></div></div></article>`).join("")};
+renderGrid("all");
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderGrid(b.dataset.f)}));
+$("#grid").addEventListener("click",e=>{const b=e.target.closest(".add");if(!b)return;add(b.dataset.id,1);b.classList.add("ok");b.textContent="Agregado";setTimeout(()=>{b.classList.remove("ok");b.textContent="Agregar"},1200)});
+
+// Forma de pago: solo Nequi
+const NEQUI="3114285373";
+const newCode=()=>"MRK-"+Math.random().toString(36).slice(2,6).toUpperCase().replace(/[^A-Z0-9]/g,"X");
+let orderCode=newCode();
+const payNow=()=>({v:"Nequi"});
+const showPay=()=>{$("#payInfo").textContent=`Transfiere ${fmt(totalNow())} y escribe en el mensaje de Nequi la referencia ${orderCode}.`};
+document.addEventListener("click",async e=>{const b=e.target.closest(".nq-copy");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);toast("Número Nequi copiado")}catch(err){toast("Número Nequi: 311 428 5373")}});
+
+// Carrito
+function add(id,n){cart[id]=(cart[id]||0)+n;save();renderCart();toast(`${P.find(p=>p.id===id).name} agregado`)}
+const ids=()=>Object.keys(cart).filter(id=>cart[id]>0&&P.some(p=>p.id===id));
+const totalNow=()=>ids().reduce((s,id)=>s+P.find(p=>p.id===id).price*cart[id],0);
+const delNow=()=>document.querySelector('input[name=del]:checked').value;
+const message=()=>{
+  const lines=ids().map(id=>{const p=P.find(x=>x.id===id);return `• ${cart[id]} × ${p.name} — ${fmt(p.price*cart[id])}`});
+  const v=k=>$(k).value.trim();
+  const out=[`Hola Meraki, quiero hacer este pedido (${orderCode}):`,...lines,`Total: ${fmt(totalNow())}`,``,`Nombre: ${v("#cName")}`,`Celular: ${v("#cPhone")}`,`Paga desde Nequi: ${v("#cPayer")||v("#cPhone")}${v("#cHolder")?" (titular: "+v("#cHolder")+")":""}`,`Entrega: ${delNow()}${delNow()==="Domicilio"?" — "+townNow()+", "+v("#cAddr"):" en Sahagún"}`,`Pago: Nequi 311 428 5373 · referencia ${orderCode}`];
+  if(v("#note"))out.push(`Comentario: ${v("#note")}`);
+  return out.join("\n");
+};
+let step=1;
+function setStep(n){
+  step=n;const has=ids().length>0;
+  $("#step1").hidden=n!==1;$("#step2").hidden=n!==2;$("#backStep").hidden=n!==2;
+  $("#cartTitle").textContent=n===1?"Tu pedido":"Datos y pago";
+  $("#toStep2").hidden=n!==1;$("#toStep2").disabled=!has;$("#toStep2").style.opacity=has?1:.5;
+  $("#sendWa").hidden=n!==2;$("#copyMsg").hidden=n!==2;$("#coErr").textContent="";
+}
+function renderCart(){
+  const list=ids(),n=list.reduce((s,id)=>s+cart[id],0);
+  $("#count").textContent=n;$("#total").textContent=fmt(totalNow());
+  $("#items").innerHTML=list.length?list.map(id=>{const p=P.find(x=>x.id===id);return `<li class="item"><img src="${p.img}" alt=""><div><b>${esc(p.name)}</b><span>${fmt(p.price)} c/u · ${fmt(p.price*cart[id])}</span></div><div class="qty"><button type="button" data-d="-1" data-id="${id}" aria-label="Quitar uno de ${esc(p.name)}">−</button><output>${cart[id]}</output><button type="button" data-d="1" data-id="${id}" aria-label="Agregar uno de ${esc(p.name)}">+</button></div></li>`}).join(""):`<li class="empty">Tu carrito está vacío. Arma un parfait o agrega algo del catálogo.</li>`;
+  if(!list.length&&step===2)setStep(1);else setStep(step);
+  showPay();
+  $("#sendWa").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message())}`;
+}
+$("#cPhone").addEventListener("input",()=>{const p=$("#cPayer");if(!p.dataset.touched)p.value=$("#cPhone").value});
+$("#cPayer").addEventListener("input",e=>{e.target.dataset.touched=e.target.value?"1":""});
+$("#copyCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(orderCode);toast("Código "+orderCode+" copiado")}catch(e){toast("Tu código es "+orderCode)}});
+const townNow=()=>{const v=$("#cTown").value,o=$("#cTownOther").value.trim();if(v==="ruta-izq")return (o||"Municipio")+" (ruta Sahagún – Montería)";if(v==="ruta-der")return (o||"Municipio")+" (ruta Sahagún – Sincelejo)";if(v==="fuera")return (o||"Otro municipio")+" (fuera de zona)";return v};
+$("#cTown").addEventListener("change",()=>{const v=$("#cTown").value;$("#townOtherWrap").hidden=!["ruta-izq","ruta-der","fuera"].includes(v);$("#townWarn").hidden=v!=="fuera"});
+const checkCo=()=>{const miss=[];if(!$("#cName").value.trim())miss.push("tu nombre");if(!$("#cPhone").value.trim())miss.push("tu celular");if(!$("#cPayer").value.trim())miss.push("el Nequi desde el que pagas");if(delNow()==="Domicilio"&&!$("#cTown").value)miss.push("el municipio");if(delNow()==="Domicilio"&&["ruta-izq","ruta-der","fuera"].includes($("#cTown").value)&&!$("#cTownOther").value.trim())miss.push("el nombre del municipio");if(delNow()==="Domicilio"&&!$("#cAddr").value.trim())miss.push("la dirección");return miss};
+$("#items").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(!b)return;cart[b.dataset.id]=Math.max(0,(cart[b.dataset.id]||0)+Number(b.dataset.d));if(!cart[b.dataset.id])delete cart[b.dataset.id];save();renderCart()});
+$("#step2").addEventListener("input",renderCart);
+$("#step2").addEventListener("change",()=>{$("#addrWrap").hidden=delNow()!=="Domicilio";renderCart()});
+$("#step2").addEventListener("submit",e=>e.preventDefault());
+$("#toStep2").addEventListener("click",()=>{if(!ids().length)return;setStep(2);$("#cName").focus()});
+$("#backStep").addEventListener("click",()=>setStep(1));
+const orderPayload=()=>({code:orderCode,items:ids().map(id=>({id,qty:cart[id]})),name:$("#cName").value.trim(),phone:$("#cPhone").value.trim(),payer:$("#cPayer").value.trim(),holder:$("#cHolder").value.trim(),delivery:delNow(),town:delNow()==="Domicilio"?townNow():"Sahagún",address:delNow()==="Domicilio"?$("#cAddr").value.trim():"",note:$("#note").value.trim()});
+$("#sendWa").addEventListener("click",e=>{const m=checkCo();if(m.length){e.preventDefault();$("#coErr").textContent=`Falta ${m.join(", ")}.`;return}
+  try{fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(orderPayload()),keepalive:true}).catch(()=>{})}catch(err){}toast("Abriendo WhatsApp con tu pedido");setTimeout(()=>{orderCode=newCode();renderCart()},1500)});
+const root=$("#cartRoot"),drawer=$("#drawer");
+const openCart=()=>{root.classList.add("open");drawer.setAttribute("aria-hidden","false");$("#closeCart").focus()};
+const closeCart=()=>{root.classList.remove("open");drawer.setAttribute("aria-hidden","true");$("#openCart").focus()};
+$("#openCart").addEventListener("click",openCart);$("#closeCart").addEventListener("click",closeCart);$("#scrim").addEventListener("click",closeCart);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&root.classList.contains("open"))closeCart()});
+$("#copyMsg").addEventListener("click",async()=>{const m=checkCo();if(m.length){$("#coErr").textContent=`Falta ${m.join(", ")}.`;return}try{await navigator.clipboard.writeText(message());toast("Pedido copiado")}catch(e){toast("No se pudo copiar")}});
+showPay();drawCup();renderCart();
+
+// Reseñas
+let stars=0,myId=null,reviews=[];
+$("#starPick").insertAdjacentHTML("beforeend",[1,2,3,4,5].map(n=>`<input type="radio" name="stars" id="st${n}" value="${n}"><label for="st${n}" data-n="${n}" aria-label="${n} estrella${n>1?"s":""}">★</label>`).join(""));
+const paintStars=h=>document.querySelectorAll("#starPick label").forEach(l=>l.classList.toggle("on",Number(l.dataset.n)<=(h||stars)));
+$("#starPick").addEventListener("change",e=>{stars=Number(e.target.value);paintStars()});
+$("#starPick").addEventListener("mouseover",e=>{const l=e.target.closest("label");if(l)paintStars(Number(l.dataset.n))});
+$("#starPick").addEventListener("mouseleave",()=>paintStars());
+$("#rvProd").innerHTML=`<option value="">Elige un producto</option>`+P.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("");
+const starStr=n=>"★".repeat(n)+"☆".repeat(5-n);
+const dateStr=t=>{try{return new Date(t).toLocaleDateString("es-CO",{day:"numeric",month:"short",year:"numeric"})}catch(e){return ""}};
+function renderReviews(){
+  const valid=reviews.filter(r=>r.stars>=1&&r.stars<=5);
+  const nR=valid.length,avg=nR?valid.reduce((s,r)=>s+r.stars,0)/nR:0;
+  $("#avg").textContent=nR?avg.toFixed(1).replace(".",","):"–";
+  $("#avgStars").textContent=starStr(Math.round(avg));
+  $("#avgCount").textContent=nR?`${nR} reseña${nR>1?"s":""}`:"Aún no hay reseñas";
+  $("#dist").innerHTML=[5,4,3,2,1].map(k=>{const c=valid.filter(r=>r.stars===k).length;return `<div><span>${k} ★</span><span class="bar"><i style="width:${nR?c/nR*100:0}%"></i></span><span>${c}</span></div>`}).join("");
+  $("#pcRate").innerHTML=`<b>${starStr(Math.round(avg))}</b><span>${nR?`${avg.toFixed(1).replace(".",",")} · ${nR} reseña${nR>1?"s":""}`:"Sin reseñas todavía"}</span>`;
+  const list=$("#rvList");list.innerHTML="";
+  if(!nR){list.innerHTML=`<li class="rv-empty">Sé el primero en calificar Meraki.</li>`;return}
+  valid.sort((a,b)=>(b.at||0)-(a.at||0)).forEach(r=>{
+    const li=document.createElement("li");li.className="rv";
+    const prod=P.find(p=>p.id===r.product);
+    li.innerHTML=`<header><b></b><span class="st"></span></header><small></small><p></p>`;
+    li.querySelector("b").textContent=String(r.name||"Cliente").slice(0,40);
+    li.querySelector(".st").textContent=starStr(r.stars);li.querySelector(".st").setAttribute("aria-label",`${r.stars} de 5 estrellas`);
+    li.querySelector("small").textContent=[prod?prod.name:"",dateStr(r.at)].filter(Boolean).join(" · ");
+    li.querySelector("p").textContent=String(r.text||"").slice(0,400);
+    list.appendChild(li);
+  });
+}
+const rvLock=msg=>{["#rvName","#rvProd","#rvText","#rvSend"].forEach(k=>$(k).disabled=true);document.querySelectorAll("#starPick input").forEach(i=>i.disabled=true);$("#rvMsg").textContent=msg};
+renderReviews();$("#rvList").innerHTML=`<li class="rv-empty">Cargando reseñas…</li>`;
+const DEV_KEY="meraki-device";
+try{myId=localStorage.getItem(DEV_KEY);if(!myId){myId="d"+Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem(DEV_KEY,myId)}}catch(e){myId="d"+Math.random().toString(36).slice(2,12)}
+async function loadReviews(){
+  try{const r=await fetch("/api/reviews?device="+encodeURIComponent(myId),{cache:"no-store"});if(!r.ok)throw 0;const data=await r.json();reviews=Array.isArray(data)?data:[];renderReviews();
+    const mine=reviews.find(r=>r.mine===true);
+    if(mine&&!$("#rvName").value){$("#rvTitle").textContent="Edita tu reseña";$("#rvName").value=mine.name||"";$("#rvText").value=mine.text||"";$("#rvProd").value=mine.product||"";stars=mine.stars||0;const i=$("#st"+stars);if(i)i.checked=true;paintStars();$("#rvSend").textContent="Actualizar reseña"}
+  }catch(e){$("#rvList").innerHTML=`<li class="rv-empty">No se pudieron cargar las reseñas por ahora.</li>`}
+}
+loadReviews();
+$("#rvForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const name=$("#rvName").value.trim(),text=$("#rvText").value.trim(),product=$("#rvProd").value;
+  if(!stars){$("#rvMsg").textContent="Elige de 1 a 5 estrellas.";return}
+  if(!name||!text){$("#rvMsg").textContent="Escribe tu nombre y un comentario.";return}
+  $("#rvSend").disabled=true;$("#rvMsg").textContent="Publicando…";
+  try{const r=await fetch("/api/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({device:myId,name,text,product,stars})});
+    if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||"");
+    $("#rvMsg").textContent="Reseña publicada. ¡Gracias!";$("#rvTitle").textContent="Edita tu reseña";$("#rvSend").textContent="Actualizar reseña";loadReviews()}
+  catch(err){$("#rvMsg").textContent=err.message||"No se pudo publicar. Intenta de nuevo."}
+  $("#rvSend").disabled=false;
+});
+}
+</script>
+</body>
+</html>
