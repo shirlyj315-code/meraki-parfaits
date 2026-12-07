@@ -180,7 +180,7 @@ function renderList(){
     el.querySelector(".d").textContent=new Date(o.at).toLocaleString("es-CO",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
     const ul=el.querySelector("ul");(o.items||[]).forEach(i=>{const li=document.createElement("li");li.textContent=`${i.qty} × ${i.name}`;ul.appendChild(li)});
     const who=el.querySelector(".who");
-    [["Cliente",o.name],["Celular",o.phone],["Paga desde Nequi",[o.payer,o.holder?"titular "+o.holder:""].filter(Boolean).join(", ")],["Entrega",o.delivery==="Recoger"?"Recoger en Sahagún":[o.town,o.address].filter(Boolean).join(", ")],["Comentario",o.note]].forEach(([k,v])=>{if(!v)return;const d=document.createElement("div");const b=document.createElement("b");b.textContent=k+": ";d.appendChild(b);d.appendChild(document.createTextNode(v));who.appendChild(d)});
+    [["Cliente",o.name],["Celular",o.phone],["Paga desde Nequi",[o.payer,o.holder?"titular "+o.holder:""].filter(Boolean).join(", ")],["Entrega",o.delivery==="Recoger"?"Recoger en Sahagún":[o.town,o.address].filter(Boolean).join(", ")+(o.envio?" · envío a cargo del cliente (por confirmar)":"")],["Comentario",o.note]].forEach(([k,v])=>{if(!v)return;const d=document.createElement("div");const b=document.createElement("b");b.textContent=k+": ";d.appendChild(b);d.appendChild(document.createTextNode(v));who.appendChild(d)});
     el.querySelector(".tot").textContent=fmt(o.total);
     const acts=el.querySelector(".acts");
     if(st.next){const b=document.createElement("button");b.className="btn";b.type="button";b.textContent=st.nextT;b.onclick=()=>setStatus(o,st.next);acts.appendChild(b)}
@@ -216,7 +216,7 @@ async function load(first){
     if(!r.ok)throw 0;
     const data=await r.json();
     const before=orders.length;
-    orders=(Array.isArray(data)?data:[]).map(x=>({code:String(x.code||""),items:Array.isArray(x.items)?x.items.map(i=>({qty:Number(i.qty)||0,name:String(i.name||""),subtotal:Number(i.subtotal)||0})):[],total:Number(x.total)||0,name:String(x.name||""),phone:String(x.phone||""),payer:String(x.payer||""),holder:String(x.holder||""),delivery:String(x.delivery||""),town:String(x.town||""),address:String(x.address||""),note:String(x.note||""),status:String(x.status||"pendiente"),at:Number(x.at)||Date.now()}));
+    orders=(Array.isArray(data)?data:[]).map(x=>({code:String(x.code||""),items:Array.isArray(x.items)?x.items.map(i=>({qty:Number(i.qty)||0,name:String(i.name||""),subtotal:Number(i.subtotal)||0})):[],total:Number(x.total)||0,name:String(x.name||""),phone:String(x.phone||""),payer:String(x.payer||""),holder:String(x.holder||""),delivery:String(x.delivery||""),town:String(x.town||""),envio:!!x.envioCliente,address:String(x.address||""),note:String(x.note||""),status:String(x.status||"pendiente"),at:Number(x.at)||Date.now()}));
     if(!first&&orders.length>before)toast("Llegó un pedido nuevo");
     render();
     const rv=await api("/api/reviews");if(rv.ok){reviews=await rv.json();renderReviewsAdmin()}
